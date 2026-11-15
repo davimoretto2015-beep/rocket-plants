@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Rocket Plants — Alquiler de plantas para ferias y eventos</title>
+<meta name="description" content="Alquiler de plantas para stands, ferias y eventos en Barcelona, Madrid, Tarragona y toda España. Entrega, montaje y recogida.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --rp-forest:#0d241a;
+  --rp-forest-2:#123a2b;
+  --rp-teal:#0f4a43;
+  --rp-leaf:#2f8a55;
+  --rp-lime:#c3ef6a;
+  --rp-flame:#ff5a2a;
+  --rp-amber:#ffb12e;
+  --rp-cream:#f6f2e9;
+  --rp-sand:#ece5d6;
+  --rp-ink:#14201a;
+  --rp-muted:#5b6a61;
+  --rp-line:#dcd3c1;
+  --rp-white:#fffdf8;
+  --rp-radius:22px;
+  --g-flame:linear-gradient(120deg,var(--rp-flame) 0%,#ff7a2e 45%,var(--rp-amber) 100%);
+  --g-leaf:linear-gradient(120deg,#d4f57a 0%,#7fd36b 45%,#2f9a6a 100%);
+  --g-deep:linear-gradient(160deg,#0d241a 0%,#0f3a2c 55%,#0f4a43 100%);
+  --rp-display:"Bricolage Grotesque",system-ui,sans-serif;
+  --rp-body:"Inter",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--rp-cream);color:var(--rp-ink);font:16px/1.6 var(--rp-body);-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:min(1200px,100% - 32px);margin-inline:auto}
+h1,h2,h3{font-family:var(--rp-display);line-height:1.02;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(34px,5vw,56px);font-weight:800}
+.grad-text{background:var(--g-leaf);-webkit-background-clip:text;background-clip:text;color:transparent}
+.grad-flame{background:var(--g-flame);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{font:600 12px/1 var(--rp-body);letter-spacing:.14em;text-transform:uppercase;color:var(--rp-leaf);display:inline-flex;align-items:center;gap:8px}
+.eyebrow::before{content:"";width:22px;height:3px;border-radius:2px;background:var(--g-flame)}
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;cursor:pointer;font:600 15px/1 var(--rp-body);padding:16px 22px;border-radius:999px;text-decoration:none;transition:transform .15s,box-shadow .15s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn-flame{background:var(--g-flame);color:#fff;box-shadow:0 10px 26px -10px rgba(255,90,42,.7)}
+.btn-flame:hover{box-shadow:0 16px 34px -10px rgba(255,90,42,.8)}
+.btn-ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.mock-note{background:var(--g-flame);color:#fff;text-align:center;font:600 12px/1 var(--rp-body);letter-spacing:.08em;padding:8px 16px;text-transform:uppercase}
+
+/* top bar + header */
+.topbar{background:var(--rp-forest);color:#cfe0d2;font-size:13px}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:8px 0;flex-wrap:wrap}
+.topbar b{color:var(--rp-lime);font-weight:600}
+.lang{display:inline-flex;border-radius:999px;background:rgba(255,255,255,.08);padding:3px}
+.lang button{border:0;background:transparent;color:#cfe0d2;font:600 12px/1 var(--rp-body);padding:6px 10px;border-radius:999px;cursor:pointer}
+.lang button.on{background:var(--g-leaf);color:var(--rp-forest)}
+header.site{position:sticky;top:0;z-index:20;background:rgba(246,242,233,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--rp-line)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:74px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 23px/1 var(--rp-display);letter-spacing:-.04em;color:var(--rp-forest)}
+.logo svg{flex:none}
+.logo em{font-style:normal;background:var(--g-leaf);-webkit-background-clip:text;background-clip:text;color:transparent;filter:saturate(1.1) brightness(.85)}
+nav.main{display:flex;gap:26px;font-weight:500;font-size:15px}
+nav.main a{text-decoration:none;opacity:.85}
+nav.main a:hover{opacity:1;color:var(--rp-leaf)}
+.quote-pill{display:flex;align-items:center;gap:10px}
+.tray-btn{position:relative;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--rp-forest);background:transparent;cursor:pointer;display:grid;place-items:center;color:var(--rp-forest)}
+.tray-count{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:var(--g-flame);color:#fff;font:700 11px/20px var(--rp-body);text-align:center;padding:0 5px;transform:scale(0);transition:transform .2s}
+.tray-count.on{transform:scale(1)}
+@media (max-width:960px){nav.main{display:none}}
+@media (max-width:480px){.logo{font-size:19px;gap:6px}.logo svg{width:30px;height:30px}.quote-pill .btn{padding:12px 16px;font-size:14px}.tray-btn{width:42px;height:42px}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;color:var(--rp-cream);background:
+  radial-gradient(60% 70% at 85% 10%,rgba(195,239,106,.22),transparent 60%),
+  radial-gradient(50% 60% at 10% 100%,rgba(255,122,46,.22),transparent 60%),
+  var(--g-deep)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:72px 0 100px}
+.hero h1{font-size:clamp(46px,7vw,92px);font-weight:800;letter-spacing:-.045em}
+.hero p.lead{font-size:19px;color:#c9d8cc;max-width:520px;margin:24px 0 32px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero .facts{display:flex;gap:30px;margin-top:44px;flex-wrap:wrap}
+.hero .facts div{font-size:13px;color:#a9bfae;max-width:150px}
+.hero .facts strong{display:block;font:800 32px/1 var(--rp-display);margin-bottom:6px;background:var(--g-leaf);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-photos{position:relative;aspect-ratio:1/1.05}
+.hero-photos .main{position:absolute;inset:0 0 8% 12%;border-radius:32px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+.hero-photos .main img{width:100%;height:100%;object-fit:cover}
+.hero-photos .main::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,transparent 40%,rgba(13,36,26,.55))}
+.hero-photos .small{position:absolute;left:0;bottom:0;width:40%;aspect-ratio:3/4;border-radius:24px;overflow:hidden;border:6px solid var(--rp-forest-2);box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.hero-photos .small img{width:100%;height:100%;object-fit:cover}
+.hero-photos .badge{position:absolute;top:6%;right:-2%;background:var(--g-flame);color:#fff;border-radius:999px;padding:11px 16px;font:600 13px/1 var(--rp-body);display:flex;gap:8px;align-items:center;box-shadow:0 14px 30px -10px rgba(255,90,42,.7)}
+.hero-photos .ring{position:absolute;right:-60px;bottom:-60px;width:260px;height:260px;border-radius:50%;background:conic-gradient(from 200deg,transparent,rgba(195,239,106,.5),transparent 60%);filter:blur(30px)}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr;padding:48px 0 64px}.hero-photos .badge{right:4%}}
+
+/* venues strip */
+.venues{border-bottom:1px solid var(--rp-line);background:linear-gradient(90deg,var(--rp-white),#eef6e4,var(--rp-white))}
+.venues .wrap{display:flex;align-items:center;gap:32px;padding:22px 0;overflow:hidden}
+.venues .label{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--rp-muted);white-space:nowrap}
+.marquee{display:flex;gap:44px;white-space:nowrap;font:700 20px/1 var(--rp-display);color:#7f8d83;animation:slide 34s linear infinite}
+.marquee-mask{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.marquee{animation:none}}
+
+section{padding:96px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:44px;flex-wrap:wrap}
+.sec-head p{max-width:440px;color:var(--rp-muted);margin:0}
+
+/* how it works */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+.step{background:linear-gradient(180deg,var(--rp-white),#f1f6ea);border:1px solid var(--rp-line);border-radius:var(--rp-radius);padding:28px;position:relative;overflow:hidden}
+.step::before{counter-increment:s;content:"0" counter(s);font:800 14px/1 var(--rp-display);background:var(--g-flame);-webkit-background-clip:text;background-clip:text;color:transparent}
+.step::after{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--g-leaf);opacity:0;transition:opacity .2s}
+.step:hover::after{opacity:1}
+.step h3{font-size:26px;margin:18px 0 10px}
+.step p{margin:0;color:var(--rp-muted);font-size:15px}
+.step .ico{position:absolute;top:22px;right:22px;width:42px;height:42px;border-radius:13px;background:var(--g-leaf);display:grid;place-items:center;color:var(--rp-forest)}
+@media (max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.steps{grid-template-columns:1fr}}
+
+/* catalogue */
+.cat{background:linear-gradient(180deg,var(--rp-sand) 0%,#e6ecd9 100%)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.chip{border:1.5px solid var(--rp-forest);background:transparent;border-radius:999px;padding:9px 16px;font:500 14px/1 var(--rp-body);cursor:pointer;color:var(--rp-forest)}
+.chip.on{background:var(--g-deep);color:var(--rp-cream);border-color:transparent}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:var(--rp-white);border-radius:var(--rp-radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 22px 44px -18px rgba(13,36,26,.35)}
+.card .art{aspect-ratio:1/1.1;position:relative;overflow:hidden;background:#f3f3f1}
+.card .art img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .art img{transform:scale(1.05)}
+.card .art .tag{position:absolute;top:14px;left:14px;font:600 11px/1 var(--rp-body);letter-spacing:.06em;text-transform:uppercase;background:var(--g-leaf);padding:7px 10px;border-radius:999px;color:var(--rp-forest)}
+.card .body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card h3{font-size:21px}
+.card .latin{font-size:12px;font-style:italic;color:var(--rp-muted)}
+.card .meta{font-size:13px;color:var(--rp-muted)}
+.card .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:12px}
+.card .price{font:700 18px/1 var(--rp-display)}
+.card .price small{font:400 12px var(--rp-body);color:var(--rp-muted)}
+.add{border:0;background:var(--g-deep);color:var(--rp-cream);border-radius:999px;padding:10px 14px;font:600 13px/1 var(--rp-body);cursor:pointer}
+.add.added{background:var(--g-leaf);color:var(--rp-forest)}
+@media (max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.grid{gap:10px}.card .body{padding:12px}.card h3{font-size:17px}.card .row{flex-direction:column;align-items:flex-start;gap:8px}}
+
+/* packages */
+.pk-sec{background:radial-gradient(50% 60% at 100% 0%,rgba(195,239,106,.25),transparent 70%),radial-gradient(40% 50% at 0% 100%,rgba(255,177,46,.18),transparent 70%),var(--rp-cream)}
+.packages{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pkg{border-radius:var(--rp-radius);padding:32px;background:var(--rp-white);border:1px solid var(--rp-line);display:flex;flex-direction:column;gap:14px}
+.pkg.hot{background:radial-gradient(80% 60% at 100% 0%,rgba(195,239,106,.25),transparent 60%),var(--g-deep);color:var(--rp-cream);border-color:transparent;position:relative;box-shadow:0 30px 60px -25px rgba(13,36,26,.6)}
+.pkg.hot::after{content:attr(data-hot);position:absolute;top:24px;right:24px;background:var(--g-flame);color:#fff;font:600 11px/1 var(--rp-body);padding:7px 10px;border-radius:999px;letter-spacing:.04em}
+.pkg .size{font-size:13px;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+.pkg h3{font-size:36px}
+.pkg .from{font:800 44px/1 var(--rp-display)}
+.pkg.hot .from{background:var(--g-leaf);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pkg .from small{font:400 14px var(--rp-body);opacity:.7;-webkit-text-fill-color:currentColor}
+.pkg.hot .from small{color:var(--rp-cream)}
+.pkg ul{list-style:none;padding:0;margin:6px 0 10px;display:grid;gap:10px;font-size:15px}
+.pkg li{display:flex;gap:10px}
+.pkg li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='%230d241a' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center/12px no-repeat,var(--g-leaf)}
+.pkg .btn{margin-top:auto;justify-content:center}
+@media (max-width:900px){.packages{grid-template-columns:1fr}}
+
+/* venues table */
+.dark{color:var(--rp-cream);background:radial-gradient(50% 70% at 90% 0%,rgba(195,239,106,.16),transparent 70%),radial-gradient(40% 60% at 0% 100%,rgba(255,122,46,.16),transparent 70%),var(--g-deep)}
+.dark .eyebrow{color:var(--rp-lime)}
+.dark .sec-head p{color:#a9bfae}
+.vtable{width:100%;border-collapse:collapse;font-size:16px}
+.vtable th{text-align:left;font:600 12px/1 var(--rp-body);letter-spacing:.12em;text-transform:uppercase;color:#a9bfae;padding:0 0 14px}
+.vtable td{padding:18px 0;border-top:1px solid rgba(255,255,255,.12)}
+.vtable td:first-child{font:700 22px/1.1 var(--rp-display)}
+.vtable td.free{font-weight:600;color:var(--rp-lime)}
+.lead-times{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
+.lead-times div{border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:20px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,0))}
+.lead-times strong{display:block;font:800 34px/1 var(--rp-display);background:var(--g-leaf);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:6px}
+.lead-times span{font-size:14px;color:#c9d8cc}
+@media (max-width:700px){.vtable td:nth-child(2),.vtable th:nth-child(2){display:none}.lead-times{grid-template-columns:1fr}}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:14px}
+.shot{border-radius:18px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:16px;color:#fff}
+.shot:nth-child(1){grid-column:span 2;grid-row:span 2}
+.shot:nth-child(4){grid-row:span 2}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.shot:hover img{transform:scale(1.04)}
+.shot::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 45%,rgba(13,36,26,.85))}
+.shot .cap{position:relative;z-index:2}
+.shot .cap b{display:block;font:700 18px/1.1 var(--rp-display)}
+.shot .cap span{font-size:12px;opacity:.85}
+@media (max-width:800px){.gallery{grid-template-columns:1fr 1fr;grid-auto-rows:170px}.shot:nth-child(1){grid-column:span 2}}
+
+/* why */
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.why div h3{font-size:22px;margin:14px 0 8px}
+.why div p{margin:0;color:var(--rp-muted);font-size:15px}
+.why .num{font:800 48px/1 var(--rp-display);background:var(--g-leaf);-webkit-background-clip:text;background-clip:text;color:transparent;filter:brightness(.8)}
+@media (max-width:900px){.why{grid-template-columns:1fr 1fr}}
+
+/* cta band */
+.band{background:var(--g-flame);color:#fff;border-radius:32px;padding:44px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;position:relative;overflow:hidden}
+.band::after{content:"";position:absolute;right:-80px;top:-80px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.35),transparent 70%)}
+.band h2{font-size:clamp(28px,4vw,44px);max-width:640px}
+.band .btn{background:var(--rp-forest);color:var(--rp-cream);position:relative;z-index:1}
+
+/* faq + quote */
+.faq-sec{background:linear-gradient(180deg,var(--rp-cream),var(--rp-sand))}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+details{border-top:1px solid var(--rp-line);padding:20px 0}
+details:last-child{border-bottom:1px solid var(--rp-line)}
+summary{cursor:pointer;list-style:none;font:700 20px/1.25 var(--rp-display);display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:26px;line-height:.9;color:var(--rp-flame);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:12px 0 0;color:var(--rp-muted)}
+.qform{background:var(--rp-white);border-radius:28px;padding:34px;border:1px solid var(--rp-line);position:sticky;top:96px;box-shadow:0 30px 60px -35px rgba(13,36,26,.4);overflow:hidden}
+.qform::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,#d4f57a,#2f9a6a,#ff7a2e)}
+.qform h3{font-size:34px}
+.qform .sub{color:var(--rp-muted);font-size:14px;margin:8px 0 22px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fields .full{grid-column:1/-1}
+label{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--rp-forest)}
+input,select,textarea{font:15px var(--rp-body);padding:12px 14px;border-radius:12px;border:1.5px solid var(--rp-line);background:var(--rp-cream);color:var(--rp-ink);width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--rp-leaf)}
+.tray-list{grid-column:1/-1;background:linear-gradient(135deg,#f1f8e6,var(--rp-cream));border-radius:14px;padding:14px;font-size:14px;border:1.5px dashed #b9d59a}
+.tray-list ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.tray-list li{display:flex;justify-content:space-between;gap:8px}
+.tray-list .empty{color:var(--rp-muted)}
+.qform .btn{width:100%;justify-content:center;margin-top:16px}
+.promise{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--rp-muted);margin-top:12px;justify-content:center}
+.promise i{width:8px;height:8px;border-radius:50%;background:#3fbf5a;box-shadow:0 0 0 4px rgba(63,191,90,.2)}
+@media (max-width:900px){.split{grid-template-columns:1fr}.qform{position:static}}
+@media (max-width:480px){.fields{grid-template-columns:1fr}}
+
+footer{background:var(--g-deep);color:#a9bfae;padding:64px 0 32px;font-size:14px}
+footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px}
+footer h4{color:var(--rp-cream);font:700 15px/1 var(--rp-display);margin:0 0 14px}
+footer a{display:block;text-decoration:none;margin-bottom:8px}
+footer .logo{color:var(--rp-cream)}
+footer .bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:48px;padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media (max-width:800px){footer .cols{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="lg-leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d4f57a"/><stop offset=".5" stop-color="#6fcb6a"/><stop offset="1" stop-color="#1f7a52"/></linearGradient>
+    <linearGradient id="lg-flame" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a2a"/><stop offset="1" stop-color="#ffc83a"/></linearGradient>
+    <symbol id="mark" viewBox="0 0 48 48">
+      <g transform="rotate(38 24 24) translate(0 -1)">
+        <path d="M24 32c-4 4-3.5 9 0 14 3.5-5 4-10 0-14z" fill="url(#lg-flame)"/>
+        <path d="M18.5 24c-5 1.6-6.6 6.4-6 10 2.6-2 5.6-3.2 8.6-3.8zM29.5 24c5 1.6 6.6 6.4 6 10-2.6-2-5.6-3.2-8.6-3.8z" fill="#1f6b45"/>
+        <path d="M24 1.5c9.5 7.5 10.5 23 0 32.5-10.5-9.5-9.5-25 0-32.5z" fill="url(#lg-leaf)"/>
+        <path d="M24 9v22M24 20l4.2-3.4M24 26l-4.2-3.4" stroke="#0d241a" stroke-opacity=".35" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+        <circle cx="24" cy="14" r="3.2" fill="#fffdf8" stroke="#0d241a" stroke-opacity=".25"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="mock-note" data-i18n="mock">Maqueta v2 — contenido y precios de ejemplo · fotos de Unsplash</div>
+
+<div class="topbar"><div class="wrap">
+  <span data-i18n="top">Alquiler de plantas para ferias en toda España · <b>Entrega, montaje y recogida</b></span>
+  <span style="display:flex;gap:14px;align-items:center">+34 600 000 000 · hola@rocketplants.es
+    <span class="lang" role="group" aria-label="Language"><button data-lang="es" class="on">ES</button><button data-lang="ca">CA</button><button data-lang="en">EN</button></span>
+  </span>
+</div></div>
+
+<header class="site"><div class="wrap">
+  <a class="logo" href="#"><svg width="38" height="38"><use href="#mark"/></svg><span>rocket<em>plants</em></span></a>
+  <nav class="main">
+    <a href="#catalogue" data-i18n="nav1">Plantas</a><a href="#packages" data-i18n="nav2">Packs para stands</a><a href="#venues" data-i18n="nav3">Recintos y entrega</a><a href="#gallery" data-i18n="nav4">Proyectos</a><a href="#faq" data-i18n="nav5">FAQ</a>
+  </nav>
+  <div class="quote-pill">
+    <button class="tray-btn" aria-label="Quote list" onclick="location.hash='quote'">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8h14l-1.5 12h-11z"/><path d="M9 8a3 3 0 016 0"/></svg>
+      <span class="tray-count" id="trayCount">0</span>
+    </button>
+    <a class="btn btn-flame" href="#quote" data-i18n="cta">Pedir presupuesto</a>
+  </div>
+</div></header>
+
+<section class="hero" style="padding:0">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow" style="color:var(--rp-lime)" data-i18n="heroEyebrow">Alquiler de plantas para ferias y eventos</span>
+      <h1 style="margin-top:20px" data-i18n="heroTitle">Tu stand,<br>listo para<br><span class="grad-text">despegar.</span></h1>
+      <p class="lead" data-i18n="heroLead">Plantas naturales, maceteros y jardines verticales para stands y eventos. Elige del catálogo, dinos tu número de stand y nosotros nos encargamos de la entrega, el montaje, el riego y la recogida.</p>
+      <div class="ctas">
+        <a class="btn btn-flame" href="#catalogue" data-i18n="heroCta1">Monta tu presupuesto →</a>
+        <a class="btn btn-ghost" href="#packages" data-i18n="heroCta2">Ver packs para stands</a>
+      </div>
+      <div class="facts">
+        <div><strong>48h</strong><span data-i18n="fact1">para plantas en stock</span></div>
+        <div><strong>200+</strong><span data-i18n="fact2">plantas y maceteros</span></div>
+        <div><strong>0</strong><span data-i18n="fact3">residuos: todas las plantas vuelven</span></div>
+      </div>
+    </div>
+    <div class="hero-photos">
+      <div class="ring"></div>
+      <div class="main"><img src="https://images.unsplash.com/photo-1761971975065-8e1fcf101303?w=1100&q=80&auto=format&fit=crop" alt="Interior with a large vertical green wall"></div>
+      <div class="small"><img src="https://images.unsplash.com/photo-1768692857070-e57811d9ccaa?w=600&q=80&auto=format&fit=crop" alt="Kentia palm in a woven basket"></div>
+      <div class="badge"><svg width="18" height="18"><use href="#mark"/></svg><span data-i18n="heroBadge">Stand 2B-310 · montado 07:40</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="venues"><div class="wrap">
+  <span class="label" data-i18n="venuesLabel">Entregamos en</span>
+  <div class="marquee-mask"><div class="marquee" id="marquee"></div></div>
+</div></div>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow" data-i18n="howEyebrow">Cómo funciona</span><h2 style="margin-top:14px" data-i18n="howTitle">Cuenta atrás para<br>un stand <span class="grad-text">verde.</span></h2></div>
+      <p data-i18n="howLead">Sin comprar, sin turnos de riego y sin plantas en el contenedor al acabar la feria. Nos ocupamos de todo, del montaje al desmontaje.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></div><h3 data-i18n="s1t">Elige</h3><p data-i18n="s1p">Explora plantas y maceteros, o escoge un pack según el tamaño de tu stand.</p></div>
+      <div class="step"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></div><h3 data-i18n="s2t">Reserva</h3><p data-i18n="s2p">Envíanos feria, pabellón y número de stand. Confirmamos precio y franja de entrega en pocas horas.</p></div>
+      <div class="step"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></div><h3 data-i18n="s3t">Despegue</h3><p data-i18n="s3p">Entregamos durante el montaje, colocamos cada planta y la regamos durante toda la feria.</p></div>
+      <div class="step"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 0114-5l2 2M20 12a8 8 0 01-14 5l-2-2"/><path d="M20 4v5h-5M4 20v-5h5"/></svg></div><h3 data-i18n="s4t">Recogida</h3><p data-i18n="s4p">En el desmontaje lo recogemos todo. Las plantas vuelven al vivero para la próxima feria.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cat" id="catalogue">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow" data-i18n="catEyebrow">Catálogo</span><h2 style="margin-top:14px" data-i18n="catTitle">Elige tus plantas.</h2></div>
+      <p data-i18n="catLead">Precio por planta y por feria (hasta 5 días), macetero incluido. Añade lo que necesites y envíanos la lista de una vez.</p>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="pk-sec" id="packages">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow" data-i18n="pkEyebrow">Packs para stands</span><h2 style="margin-top:14px" data-i18n="pkTitle">A la medida<br>de tu stand.</h2></div>
+      <p data-i18n="pkLead">¿No sabes qué necesitas? Empieza por un pack y lo ajustamos al diseño o render de tu stand.</p>
+    </div>
+    <div class="packages" id="packagesGrid"></div>
+  </div>
+</section>
+
+<section class="dark" id="venues">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow" data-i18n="vEyebrow">Recintos y entrega</span><h2 style="margin-top:14px" data-i18n="vTitle">Entrega clara,<br>recinto a recinto.</h2></div>
+      <p data-i18n="vLead">Un solo precio cubre la entrega en el montaje y la recogida en el desmontaje. ¿Otro recinto? Pregúntanos.</p>
+    </div>
+    <table class="vtable">
+      <thead><tr><th data-i18n="vTh1">Recinto</th><th data-i18n="vTh2">Ciudad</th><th data-i18n="vTh3">Entrega + recogida</th></tr></thead>
+      <tbody id="vbody"></tbody>
+    </table>
+    <div class="lead-times">
+      <div><strong data-i18n="lt1a">5 días</strong><span data-i18n="lt1b">Antelación ideal para plantas de suelo y árboles</span></div>
+      <div><strong data-i18n="lt2a">14 días</strong><span data-i18n="lt2b">Para jardines verticales y stands grandes</span></div>
+      <div><strong data-i18n="lt3a">¿Último minuto?</strong><span data-i18n="lt3b">Llámanos. Los pedidos de la misma semana dependen del stock</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow" data-i18n="gEyebrow">Proyectos</span><h2 style="margin-top:14px" data-i18n="gTitle">Últimos <span class="grad-flame">despegues.</span></h2></div>
+      <p data-i18n="gLead">Cada foto indica la feria, el recinto y el stand, para que veas qué funciona en tu pabellón.</p>
+    </div>
+    <div class="gallery" id="gal"></div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="why">
+      <div><div class="num">01</div><h3 data-i18n="w1t">Alquila, no tires</h3><p data-i18n="w1p">Cada planta vuelve a nuestro vivero y se reutiliza feria tras feria.</p></div>
+      <div><div class="num">02</div><h3 data-i18n="w2t">Hechas para pabellones</h3><p data-i18n="w2p">Plantas que aguantan poca luz, aire acondicionado y jornadas largas.</p></div>
+      <div><div class="num">03</div><h3 data-i18n="w3t">Aliadas del standista</h3><p data-i18n="w3p">Trabajamos con tu calendario de montaje y planificamos desde el render del stand.</p></div>
+      <div><div class="num">04</div><h3 data-i18n="w4t">Siempre cuidadas</h3><p data-i18n="w4p">Riego y cambios durante la feria, para que el stand luzca igual el último día.</p></div>
+    </div>
+    <div class="band" style="margin-top:72px">
+      <h2 data-i18n="bandTitle">¿Feria a la vista? Te enviamos propuesta en 2 horas.</h2>
+      <a class="btn" href="#quote" data-i18n="bandCta">Pedir presupuesto →</a>
+    </div>
+  </div>
+</section>
+
+<section class="faq-sec" id="faq">
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow">FAQ</span><h2 style="margin:14px 0 28px" data-i18n="faqTitle">Buenas preguntas.</h2>
+      <div id="faqList"></div>
+    </div>
+
+    <form class="qform" id="quote" onsubmit="event.preventDefault();this.querySelector('.btn').textContent=T().sent">
+      <h3 data-i18n="qTitle">Pide tu presupuesto</h3>
+      <p class="sub" data-i18n="qSub">Cuéntanos tu feria. Cuantos más detalles, más rápido y preciso será el presupuesto.</p>
+      <div class="fields">
+        <label><span data-i18n="fName">Nombre</span><input required data-ph="phName"></label>
+        <label><span data-i18n="fCompany">Empresa</span><input data-ph="phCompany"></label>
+        <label><span data-i18n="fEmail">Email</span><input type="email" required data-ph="phEmail"></label>
+        <label><span data-i18n="fPhone">Teléfono</span><input type="tel" placeholder="+34 …"></label>
+        <label class="full"><span data-i18n="fShow">Feria / evento</span><input data-ph="phShow"></label>
+        <label><span data-i18n="fVenue">Recinto</span><select id="venueSelect"></select></label>
+        <label><span data-i18n="fStand">Nº de stand</span><input data-ph="phStand"></label>
+        <label><span data-i18n="fSize">Tamaño del stand</span><select id="sizeSelect"></select></label>
+        <label><span data-i18n="fDate">Día de montaje</span><input type="date"></label>
+        <div class="tray-list" id="trayList"><strong data-i18n="trayTitle">Tus plantas</strong><div class="empty" data-i18n="trayEmpty">Aún no has añadido nada. Usa «Añadir» en el catálogo o descríbelo abajo.</div><ul></ul></div>
+        <label class="full"><span data-i18n="fNotes">Notas</span><textarea rows="3" data-ph="phNotes"></textarea></label>
+      </div>
+      <button class="btn btn-flame" type="submit" data-i18n="qSend">Enviar solicitud →</button>
+      <div class="promise"><i></i><span data-i18n="qPromise">Solemos responder en menos de 2 horas laborables</span></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><a class="logo" href="#"><svg width="38" height="38"><use href="#mark"/></svg><span>rocket<em style="filter:none">plants</em></span></a><p style="max-width:300px;margin-top:16px" data-i18n="footAbout">Alquiler de plantas para stands, ferias y eventos en Barcelona, Madrid y toda España.</p></div>
+      <div><h4 data-i18n="footHire">Alquiler</h4><a href="#catalogue" data-i18n="fc1">Plantas de suelo</a><a href="#catalogue" data-i18n="fc2">Árboles</a><a href="#catalogue" data-i18n="fc3">Plantas de mesa</a><a href="#catalogue" data-i18n="fc4">Jardines verticales</a></div>
+      <div><h4 data-i18n="footCo">Empresa</h4><a href="#gallery" data-i18n="nav4">Proyectos</a><a href="#venues" data-i18n="nav3">Recintos y entrega</a><a href="#faq">FAQ</a></div>
+      <div><h4 data-i18n="footContact">Contacto</h4><a href="#">+34 600 000 000</a><a href="#">hola@rocketplants.es</a><a href="#">Instagram</a><a href="#">LinkedIn</a></div>
+    </div>
+    <div class="bottom"><span>© 2026 Rocket Plants</span><span data-i18n="footMock">Maqueta, no publicada · Fotos: Unsplash</span></div>
+  </div>
+</footer>
+
+<script>
+const U=id=>`https://images.unsplash.com/photo-${id}?w=700&q=80&auto=format&fit=crop`;
+const I18N={
+es:{mock:"Maqueta v2 — contenido y precios de ejemplo · fotos de Unsplash",top:"Alquiler de plantas para ferias en toda España · <b>Entrega, montaje y recogida</b>",
+nav1:"Plantas",nav2:"Packs para stands",nav3:"Recintos y entrega",nav4:"Proyectos",nav5:"FAQ",cta:"Pedir presupuesto",
+heroEyebrow:"Alquiler de plantas para ferias y eventos",heroTitle:'Tu stand,<br>listo para<br><span class="grad-text">despegar.</span>',
+heroLead:"Plantas naturales, maceteros y jardines verticales para stands y eventos. Elige del catálogo, dinos tu número de stand y nosotros nos encargamos de la entrega, el montaje, el riego y la recogida.",
+heroCta1:"Monta tu presupuesto →",heroCta2:"Ver packs para stands",fact1:"para plantas en stock",fact2:"plantas y maceteros",fact3:"residuos: todas las plantas vuelven",heroBadge:"Stand 2B-310 · montado 07:40",
+venuesLabel:"Entregamos en",howEyebrow:"Cómo funciona",howTitle:'Cuenta atrás para<br>un stand <span class="grad-text">verde.</span>',
+howLead:"Sin comprar, sin turnos de riego y sin plantas en el contenedor al acabar la feria. Nos ocupamos de todo, del montaje al desmontaje.",
+s1t:"Elige",s1p:"Explora plantas y maceteros, o escoge un pack según el tamaño de tu stand.",s2t:"Reserva",s2p:"Envíanos feria, pabellón y número de stand. Confirmamos precio y franja de entrega en pocas horas.",
+s3t:"Despegue",s3p:"Entregamos durante el montaje, colocamos cada planta y la regamos durante toda la feria.",s4t:"Recogida",s4p:"En el desmontaje lo recogemos todo. Las plantas vuelven al vivero para la próxima feria.",
+catEyebrow:"Catálogo",catTitle:"Elige tus plantas.",catLead:"Precio por planta y por feria (hasta 5 días), macetero incluido. Añade lo que necesites y envíanos la lista de una vez.",
+chips:{all:"Todas",floor:"Plantas de suelo",tree:"Árboles",table:"De mesa",wall:"Jardín vertical"},perShow:"/ feria",add:"+ Añadir",
+pkEyebrow:"Packs para stands",pkTitle:"A la medida<br>de tu stand.",pkLead:"¿No sabes qué necesitas? Empieza por un pack y lo ajustamos al diseño o render de tu stand.",hot:"El más pedido",pkAdd:"Añadir al presupuesto",pkAdded:"Añadido ✓",
+vEyebrow:"Recintos y entrega",vTitle:"Entrega clara,<br>recinto a recinto.",vLead:"Un solo precio cubre la entrega en el montaje y la recogida en el desmontaje. ¿Otro recinto? Pregúntanos.",
+vTh1:"Recinto",vTh2:"Ciudad",vTh3:"Entrega + recogida",free:"Gratis desde 200 €",vat:"+ IVA",
+lt1a:"5 días",lt1b:"Antelación ideal para plantas de suelo y árboles",lt2a:"14 días",lt2b:"Para jardines verticales y stands grandes",lt3a:"¿Último minuto?",lt3b:"Llámanos. Los pedidos de la misma semana dependen del stock",
+gEyebrow:"Proyectos",gTitle:'Últimos <span class="grad-flame">despegues.</span>',gLead:"Cada foto indica la feria, el recinto y el stand, para que veas qué funciona en tu pabellón.",example:"Ejemplo",photo:"foto ilustrativa",
+w1t:"Alquila, no tires",w1p:"Cada planta vuelve a nuestro vivero y se reutiliza feria tras feria.",w2t:"Hechas para pabellones",w2p:"Plantas que aguantan poca luz, aire acondicionado y jornadas largas.",
+w3t:"Aliadas del standista",w3p:"Trabajamos con tu calendario de montaje y planificamos desde el render del stand.",w4t:"Siempre cuidadas",w4p:"Riego y cambios durante la feria, para que el stand luzca igual el último día.",
+bandTitle:"¿Feria a la vista? Te enviamos propuesta en 2 horas.",bandCta:"Pedir presupuesto →",faqTitle:"Buenas preguntas.",
+faq:[["¿Cuánto dura el alquiler?","El precio cubre una feria de hasta 5 días, del montaje al desmontaje. Eventos más largos y alquiler mensual, bajo consulta."],
+["¿Regáis las plantas durante la feria?","Sí. En ferias de varios días pasamos a regar y cambiamos cualquier planta que no esté perfecta."],
+["¿Podéis trabajar desde el diseño de nuestro stand?","Envíanos el render o la planta del stand y te proponemos posiciones y cantidades."],
+["¿Necesito permiso del recinto?","Normalmente no para plantas dentro de tu stand. Tenemos la documentación que suelen pedir los recintos (seguro, CAE/PRL) y se la enviamos al organizador."],
+["¿Y si algo se estropea?","El desgaste normal corre de nuestra cuenta. Las plantas o maceteros perdidos o muy dañados se cobran a precio de reposición."]],
+qTitle:"Pide tu presupuesto",qSub:"Cuéntanos tu feria. Cuantos más detalles, más rápido y preciso será el presupuesto.",
+fName:"Nombre",fCompany:"Empresa",fEmail:"Email",fPhone:"Teléfono",fShow:"Feria / evento",fVenue:"Recinto",fStand:"Nº de stand",fSize:"Tamaño del stand",fDate:"Día de montaje",fNotes:"Notas",
+phName:"Laura García",phCompany:"Expositor o standista",phEmail:"laura@empresa.com",phShow:"p. ej. Mobile World Congress",phStand:"p. ej. 2B-310",phNotes:"Colores, acabado de maceteros, enlace al render…",
+sizes:["Stand modular hasta 3×3 m","Suelo libre 4×4 a 6×6 m","Grande 6×6 m o más","Aún no lo sé"],other:"Otro",
+trayTitle:"Tus plantas",trayEmpty:"Aún no has añadido nada. Usa «Añadir» en el catálogo o descríbelo abajo.",qSend:"Enviar solicitud →",sent:"Solicitud enviada ✓ (maqueta)",qPromise:"Solemos responder en menos de 2 horas laborables",
+footAbout:"Alquiler de plantas para stands, ferias y eventos en Barcelona, Madrid y toda España.",footHire:"Alquiler",fc1:"Plantas de suelo",fc2:"Árboles",fc3:"Plantas de mesa",fc4:"Jardines verticales",footCo:"Empresa",footContact:"Contacto",footMock:"Maqueta, no publicada · Fotos: Unsplash"},
+en:{mock:"Mockup v2 — sample content & prices · photos from Unsplash",top:"Plant hire for trade shows across Spain · <b>Delivered, installed & collected</b>",
+nav1:"Plants",nav2:"Stand packages",nav3:"Venues & delivery",nav4:"Our work",nav5:"FAQ",cta:"Get a quote",
+heroEyebrow:"Plant hire for trade shows & events",heroTitle:'Your stand,<br>ready for<br><span class="grad-text">lift-off.</span>',
+heroLead:"Living plants, planters and vertical gardens for exhibition stands and events. Pick from the catalogue, tell us your stand number, and we handle delivery, styling, watering and collection.",
+heroCta1:"Build your quote →",heroCta2:"See stand packages",fact1:"turnaround on stock plants",fact2:"plants & planters",fact3:"waste: every plant comes back",heroBadge:"Stand 2B-310 · installed 07:40",
+venuesLabel:"We deliver to",howEyebrow:"How it works",howTitle:'Countdown to a<br><span class="grad-text">greener</span> stand.',
+howLead:"No buying, no watering rota, no plants in the skip after the show. We look after everything from build-up to breakdown.",
+s1t:"Choose",s1p:"Browse plants and planters, or pick a package for your stand size.",s2t:"Book",s2p:"Send us the show, hall and stand number. We confirm price and delivery slot within hours.",
+s3t:"Lift-off",s3p:"We deliver during build-up, place every plant and water them through the show.",s4t:"Return",s4p:"At breakdown we collect everything. Plants go back to our nursery for the next show.",
+catEyebrow:"Catalogue",catTitle:"Pick your plants.",catLead:"Prices are per plant, per show (up to 5 days), planter included. Add what you need and send the list in one go.",
+chips:{all:"All",floor:"Floor plants",tree:"Trees",table:"Table-top",wall:"Vertical garden"},perShow:"/ show",add:"+ Add",
+pkEyebrow:"Stand packages",pkTitle:"Sized for<br>your stand.",pkLead:"Not sure what you need? Start from a package and we'll tweak it to your stand design or render.",hot:"Most booked",pkAdd:"Add to quote",pkAdded:"Added ✓",
+vEyebrow:"Venues & delivery",vTitle:"Clear delivery,<br>venue by venue.",vLead:"One price covers delivery at build-up and collection at breakdown. Another venue? Just ask.",
+vTh1:"Venue",vTh2:"City",vTh3:"Delivery + collection",free:"Free over €200",vat:"+ VAT",
+lt1a:"5 days",lt1b:"Ideal notice for floor plants & trees",lt2a:"14 days",lt2b:"For vertical gardens and large builds",lt3a:"Last-minute?",lt3b:"Call us. Same-week orders depend on stock",
+gEyebrow:"Our work",gTitle:'Recent <span class="grad-flame">launches.</span>',gLead:"Every photo tagged with the show, venue and stand, so you can see what works in your hall.",example:"Example",photo:"stock photo",
+w1t:"Rent, don't bin",w1p:"Every plant returns to our nursery and is reused show after show.",w2t:"Built for halls",w2p:"Plants that cope with low light, air-con and long show days.",
+w3t:"Stand-builder friendly",w3p:"We work to your build schedule and can plan from your stand render.",w4t:"Looked after",w4p:"Watering and swaps during the show, so the stand looks right on the last day.",
+bandTitle:"Show coming up? We'll send a proposal within 2 hours.",bandCta:"Get a quote →",faqTitle:"Good questions.",
+faq:[["How long is a hire period?","Prices cover one show of up to 5 days, from build-up to breakdown. Longer events and monthly hire on request."],
+["Do you water the plants during the show?","Yes. On multi-day shows we visit to water and swap anything that is not looking its best."],
+["Can you work from our stand design?","Send us your render or floor plan and we will propose plant positions and quantities."],
+["Do I need venue permission?","Usually not for plants on your own stand. We hold the documents venues usually ask for (insurance, health & safety) and send them to the organiser."],
+["What if something is damaged?","Normal wear is on us. Plants or planters that are lost or badly damaged are charged at replacement cost."]],
+qTitle:"Get a quote",qSub:"Tell us about your show. The more detail, the faster and more accurate the quote.",
+fName:"Name",fCompany:"Company",fEmail:"Email",fPhone:"Phone",fShow:"Show / event",fVenue:"Venue",fStand:"Stand number",fSize:"Stand size",fDate:"Build-up date",fNotes:"Notes",
+phName:"Jane Smith",phCompany:"Exhibitor or stand builder",phEmail:"jane@company.com",phShow:"e.g. Mobile World Congress",phStand:"e.g. 2B-310",phNotes:"Colours, planter finish, stand render link…",
+sizes:["Shell scheme up to 3×3 m","Space only 4×4 to 6×6 m","Large 6×6 m +","Not sure yet"],other:"Other",
+trayTitle:"Your plants",trayEmpty:"Nothing added yet. Use “Add” in the catalogue, or describe what you need below.",qSend:"Send quote request →",sent:"Request sent ✓ (mockup)",qPromise:"We usually reply within 2 working hours",
+footAbout:"Plant hire for exhibition stands, trade shows and events in Barcelona, Madrid and across Spain.",footHire:"Hire",fc1:"Floor plants",fc2:"Trees",fc3:"Table-top",fc4:"Vertical gardens",footCo:"Company",footContact:"Contact",footMock:"Mockup, not live · Photos: Unsplash"},
+ca:{mock:"Maqueta v2 — contingut i preus d'exemple · fotos d'Unsplash",top:"Lloguer de plantes per a fires a tot Espanya · <b>Lliurament, muntatge i recollida</b>",
+nav1:"Plantes",nav2:"Packs per a estands",nav3:"Recintes i lliurament",nav4:"Projectes",nav5:"FAQ",cta:"Demanar pressupost",
+heroEyebrow:"Lloguer de plantes per a fires i esdeveniments",heroTitle:'El teu estand,<br>a punt per<br><span class="grad-text">enlairar-se.</span>',
+heroLead:"Plantes naturals, testos i jardins verticals per a estands i esdeveniments. Tria del catàleg, digue'ns el número d'estand i nosaltres ens encarreguem del lliurament, el muntatge, el reg i la recollida.",
+heroCta1:"Munta el teu pressupost →",heroCta2:"Veure packs per a estands",fact1:"per a plantes en estoc",fact2:"plantes i testos",fact3:"residus: totes les plantes tornen",heroBadge:"Estand 2B-310 · muntat 07:40",
+venuesLabel:"Lliurem a",howEyebrow:"Com funciona",howTitle:'Compte enrere per a<br>un estand <span class="grad-text">verd.</span>',
+howLead:"Sense comprar, sense torns de reg i sense plantes al contenidor quan s'acaba la fira. Ens ocupem de tot, del muntatge al desmuntatge.",
+s1t:"Tria",s1p:"Explora plantes i testos, o escull un pack segons la mida del teu estand.",s2t:"Reserva",s2p:"Envia'ns fira, pavelló i número d'estand. Confirmem preu i franja de lliurament en poques hores.",
+s3t:"Enlairament",s3p:"Lliurem durant el muntatge, col·loquem cada planta i la reguem durant tota la fira.",s4t:"Recollida",s4p:"Al desmuntatge ho recollim tot. Les plantes tornen al viver per a la propera fira.",
+catEyebrow:"Catàleg",catTitle:"Tria les teves plantes.",catLead:"Preu per planta i per fira (fins a 5 dies), test inclòs. Afegeix el que necessitis i envia'ns la llista d'una vegada.",
+chips:{all:"Totes",floor:"Plantes de terra",tree:"Arbres",table:"De taula",wall:"Jardí vertical"},perShow:"/ fira",add:"+ Afegir",
+pkEyebrow:"Packs per a estands",pkTitle:"A la mida<br>del teu estand.",pkLead:"No saps què necessites? Comença per un pack i l'ajustem al disseny o render del teu estand.",hot:"El més demanat",pkAdd:"Afegir al pressupost",pkAdded:"Afegit ✓",
+vEyebrow:"Recintes i lliurament",vTitle:"Lliurament clar,<br>recinte a recinte.",vLead:"Un sol preu cobreix el lliurament al muntatge i la recollida al desmuntatge. Un altre recinte? Pregunta'ns.",
+vTh1:"Recinte",vTh2:"Ciutat",vTh3:"Lliurament + recollida",free:"Gratis a partir de 200 €",vat:"+ IVA",
+lt1a:"5 dies",lt1b:"Antelació ideal per a plantes de terra i arbres",lt2a:"14 dies",lt2b:"Per a jardins verticals i estands grans",lt3a:"A última hora?",lt3b:"Truca'ns. Les comandes de la mateixa setmana depenen de l'estoc",
+gEyebrow:"Projectes",gTitle:'Últims <span class="grad-flame">enlairaments.</span>',gLead:"Cada foto indica la fira, el recinte i l'estand, perquè vegis què funciona al teu pavelló.",example:"Exemple",photo:"foto il·lustrativa",
+w1t:"Lloga, no llencis",w1p:"Cada planta torna al nostre viver i es reutilitza fira rere fira.",w2t:"Fetes per a pavellons",w2p:"Plantes que aguanten poca llum, aire condicionat i jornades llargues.",
+w3t:"Aliades de l'estandista",w3p:"Treballem amb el teu calendari de muntatge i planifiquem des del render de l'estand.",w4t:"Sempre cuidades",w4p:"Reg i canvis durant la fira, perquè l'estand llueixi igual l'últim dia.",
+bandTitle:"Fira a la vista? T'enviem proposta en 2 hores.",bandCta:"Demanar pressupost →",faqTitle:"Bones preguntes.",
+faq:[["Quant dura el lloguer?","El preu cobreix una fira de fins a 5 dies, del muntatge al desmuntatge. Esdeveniments més llargs i lloguer mensual, a consultar."],
+["Regueu les plantes durant la fira?","Sí. A les fires de diversos dies passem a regar i canviem qualsevol planta que no estigui perfecta."],
+["Podeu treballar a partir del disseny del nostre estand?","Envia'ns el render o la planta de l'estand i et proposem posicions i quantitats."],
+["Necessito permís del recinte?","Normalment no per a plantes dins del teu estand. Tenim la documentació que solen demanar els recintes (assegurança, CAE/PRL) i la fem arribar a l'organitzador."],
+["I si es fa malbé alguna cosa?","El desgast normal va a càrrec nostre. Les plantes o testos perduts o molt danyats es cobren a preu de reposició."]],
+qTitle:"Demana el teu pressupost",qSub:"Explica'ns la teva fira. Com més detalls, més ràpid i precís serà el pressupost.",
+fName:"Nom",fCompany:"Empresa",fEmail:"Email",fPhone:"Telèfon",fShow:"Fira / esdeveniment",fVenue:"Recinte",fStand:"Núm. d'estand",fSize:"Mida de l'estand",fDate:"Dia de muntatge",fNotes:"Notes",
+phName:"Laia Puig",phCompany:"Expositor o estandista",phEmail:"laia@empresa.cat",phShow:"p. ex. Mobile World Congress",phStand:"p. ex. 2B-310",phNotes:"Colors, acabat dels testos, enllaç al render…",
+sizes:["Estand modular fins a 3×3 m","Sòl lliure 4×4 a 6×6 m","Gran 6×6 m o més","Encara no ho sé"],other:"Un altre",
+trayTitle:"Les teves plantes",trayEmpty:"Encara no has afegit res. Fes servir «Afegir» al catàleg o descriu-ho a sota.",qSend:"Enviar sol·licitud →",sent:"Sol·licitud enviada ✓ (maqueta)",qPromise:"Normalment responem en menys de 2 hores laborables",
+footAbout:"Lloguer de plantes per a estands, fires i esdeveniments a Barcelona, Madrid i tot Espanya.",footHire:"Lloguer",fc1:"Plantes de terra",fc2:"Arbres",fc3:"Plantes de taula",fc4:"Jardins verticals",footCo:"Empresa",footContact:"Contacte",footMock:"Maqueta, no publicada · Fotos: Unsplash"}
+};
+let lang="es";
+try{lang=localStorage.getItem("rp-lang")||"es"}catch(e){}
+if(!I18N[lang])lang="es";
+const T=()=>I18N[lang];
+
+const plants=[
+  {id:"kentia",n:{es:"Kentia",ca:"Kèntia",en:"Kentia Palm"},l:"Howea forsteriana",f:"floor",img:"1768692857070-e57811d9ccaa",h:"1,6–1,8 m",p:35,t:{es:"Top ventas",ca:"La més venuda",en:"Bestseller"}},
+  {id:"sanse",n:{es:"Sansevieria",ca:"Sansevièria",en:"Snake Plant"},l:"Dracaena trifasciata",f:"floor",img:"1599009944997-3544a939813c",h:"0,9–1,2 m",p:22,t:{es:"Poca luz",ca:"Poca llum",en:"Low light"}},
+  {id:"strel",n:{es:"Strelitzia",ca:"Strelitzia",en:"Bird of Paradise"},l:"Strelitzia nicolai",f:"floor",img:"1698659036245-35d318caeea5",h:"1,2–1,5 m",p:32},
+  {id:"lyrata",n:{es:"Ficus lyrata",ca:"Ficus lyrata",en:"Fiddle-leaf Fig"},l:"Ficus lyrata",f:"tree",img:"1545239705-1564e58b9e4a",h:"1,8–2,0 m",p:42},
+  {id:"olivo",n:{es:"Olivo",ca:"Olivera",en:"Olive Tree"},l:"Olea europaea",f:"tree",img:"1453904300235-0f2f60b15b5d",h:"1,6–2,2 m",p:49,t:{es:"Mediterráneo",ca:"Mediterrani",en:"Statement"}},
+  {id:"elastica",n:{es:"Ficus elastica",ca:"Ficus elastica",en:"Rubber Plant"},l:"Ficus elastica",f:"floor",img:"1550731827-6ec2951e3099",h:"0,8–1,1 m",p:24},
+  {id:"mesa",n:{es:"Suculentas de mesa",ca:"Suculentes de taula",en:"Table-top Succulents"},l:"Haworthia · Aloe",f:"table",img:"1509423350716-97f9360b4e09",h:"20–30 cm",p:9,t:{es:"Mesas de reunión",ca:"Taules de reunió",en:"Meeting tables"}},
+  {id:"vertical",n:{es:"Jardín vertical",ca:"Jardí vertical",en:"Vertical Garden Panel"},l:"1 × 2 m",f:"wall",img:"1774440602181-a8f2d598c04f",h:"1 × 2 m",p:110,t:{es:"Para tu logo",ca:"Per al teu logo",en:"Branding-ready"}},
+];
+const packages=[
+  {n:"Lift-off",size:{es:"Stand modular · hasta 3×3 m",ca:"Estand modular · fins a 3×3 m",en:"Shell scheme · up to 3×3 m"},p:85,
+   li:{ca:["2 plantes de terra (1,2–1,5 m)","2 plantes de taula","Testos en negre o blanc","Lliurament, muntatge i recollida"],es:["2 plantas de suelo (1,2–1,5 m)","2 plantas de mesa","Maceteros en negro o blanco","Entrega, montaje y recogida"],en:["2 floor plants (1.2–1.5 m)","2 table-top plants","Black or white planters","Delivery, install & collection"]}},
+  {n:"Orbit",hot:true,size:{es:"Suelo libre · 4×4 a 6×6 m",ca:"Sòl lliure · 4×4 a 6×6 m",en:"Space only · 4×4 to 6×6 m"},p:260,
+   li:{ca:["4 plantes grans (fins a 1,8 m)","1 olivera o ficus","4 plantes de taula per a la zona de reunions","Reg i cura diària"],es:["4 plantas grandes (hasta 1,8 m)","1 olivo o ficus","4 plantas de mesa para la zona de reuniones","Riego y cuidado diario"],en:["4 statement floor plants (up to 1.8 m)","1 olive or ficus tree","4 table-top plants for the meeting area","Daily watering & care"]}},
+  {n:"Moonshot",size:{es:"Stands grandes · 6×6 m o más",ca:"Estands grans · 6×6 m o més",en:"Large builds · 6×6 m +"},p:590,
+   li:{ca:["Jardí vertical o panell de molsa","Arbres, testos i plantes segons plànol","Distribució a partir del render de l'estand","Estilista al muntatge"],es:["Jardín vertical o panel de musgo","Árboles, maceteros y plantas según plano","Distribución a partir del render del stand","Estilista en el montaje"],en:["Vertical garden or moss panel","Trees, planters & floor plants to plan","Layout drawn from your stand render","On-site stylist at build-up"]}},
+];
+const venues=[
+  ["Fira de Barcelona · Gran Via","L'Hospitalet, Barcelona",0],
+  ["Fira de Barcelona · Montjuïc","Barcelona",0],
+  ["CCIB","Barcelona",0],
+  ["Palau Firal i de Congressos","Tarragona",60],
+  ["Palau de Congressos de Girona","Girona",70],
+  ["Fira de Lleida","Lleida",80],
+  ["Feria Valencia","Valencia",220],
+  ["IFEMA Madrid","Madrid",290],
+];
+const shots=[
+  ["1761971975065-8e1fcf101303","Fira Gran Via · Stand 3C-210"],
+  ["1760863264489-b051feacddaf","IFEMA Madrid · Pabellón 8"],
+  ["1774921676536-12e96b39238c","CCIB · Hall A"],
+  ["1774440602181-a8f2d598c04f","Fira Montjuïc · Palau 2"],
+  ["1718220268527-4477fd170775","Palau Firal Tarragona"],
+  ["1786295259311-8edeec64bb7a","Feria Valencia · Nivel 2"],
+];
+
+const tray=new Map();let filter="all";
+const name=id=>{const p=plants.find(x=>x.id===id);return p?p.n[lang]:id};
+function renderGrid(){
+  const t=T();
+  document.getElementById("chips").innerHTML=Object.entries(t.chips).map(([k,v])=>`<button class="chip ${k===filter?"on":""}" data-f="${k}">${v}</button>`).join("");
+  document.getElementById("grid").innerHTML=plants.filter(x=>filter==="all"||x.f===filter).map(x=>`
+    <article class="card">
+      <div class="art">${x.t?`<span class="tag">${x.t[lang]}</span>`:""}<img loading="lazy" src="${U(x.img)}" alt="${x.n.en}"></div>
+      <div class="body">
+        <h3>${x.n[lang]}</h3><div class="latin">${x.l}</div><div class="meta">${lang==="en"?x.h.replace(/,/g,"."):x.h}</div>
+        <div class="row"><div class="price">${x.p} € <small>${t.perShow}</small></div>
+        <button class="add ${tray.has(x.id)?"added":""}" data-n="${x.id}">${tray.has(x.id)?"✓ "+tray.get(x.id):t.add}</button></div>
+      </div>
+    </article>`).join("");
+}
+function renderPackages(){
+  const t=T();
+  document.getElementById("packagesGrid").innerHTML=packages.map(p=>`
+    <div class="pkg ${p.hot?"hot":""}" data-hot="${t.hot}">
+      <span class="size">${p.size[lang]}</span><h3>${p.n}</h3>
+      <div class="from">${p.p} € <small>${t.perShow}</small></div>
+      <ul>${p.li[lang].map(l=>`<li>${l}</li>`).join("")}</ul>
+      <button class="btn ${p.hot?"btn-flame":"btn-ghost"}" data-pkg="${p.n}">${tray.has(p.n)?t.pkAdded:t.pkAdd}</button>
+    </div>`).join("");
+}
+function renderStatic(){
+  const t=T();
+  document.documentElement.lang=lang;
+  document.querySelectorAll("[data-i18n]").forEach(el=>{const v=t[el.dataset.i18n];if(typeof v==="string")el.innerHTML=v});
+  document.querySelectorAll("[data-ph]").forEach(el=>el.placeholder=t[el.dataset.ph]);
+  document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.lang===lang));
+  const vn=venues.map(v=>`<span>${v[0]}</span>`).join("");
+  document.getElementById("marquee").innerHTML=vn+vn;
+  document.getElementById("vbody").innerHTML=venues.filter((v,i)=>i!==1).map(v=>`<tr><td>${v[0]}</td><td>${v[1]}</td><td class="${v[2]?"":"free"}">${v[2]?v[2]+" € "+t.vat:t.free}</td></tr>`).join("");
+  document.getElementById("venueSelect").innerHTML=venues.map(v=>`<option>${v[0]}</option>`).join("")+`<option>${t.other}</option>`;
+  document.getElementById("sizeSelect").innerHTML=t.sizes.map(s=>`<option>${s}</option>`).join("");
+  document.getElementById("faqList").innerHTML=t.faq.map((q,i)=>`<details ${i?"":"open"}><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join("");
+  document.getElementById("gal").innerHTML=shots.map(([img,where])=>`
+    <div class="shot"><img loading="lazy" src="${U(img)}" alt=""><div class="cap"><b>${t.example} · ${where.split(" · ")[0]}</b><span>${where} · 2026 · ${t.photo}</span></div></div>`).join("");
+}
+function syncTray(){
+  const total=[...tray.values()].reduce((a,b)=>a+b,0);
+  const c=document.getElementById("trayCount");c.textContent=total;c.classList.toggle("on",total>0);
+  const box=document.getElementById("trayList");
+  box.querySelector(".empty").style.display=total?"none":"";
+  box.querySelector("ul").innerHTML=[...tray].map(([n,q])=>`<li><span>${name(n)}</span><b>× ${q}</b></li>`).join("");
+  renderGrid();renderPackages();
+}
+function addItem(n){tray.set(n,(tray.get(n)||0)+1);syncTray()}
+function setLang(l){lang=l;try{localStorage.setItem("rp-lang",l)}catch(e){}renderStatic();syncTray()}
+
+document.getElementById("grid").addEventListener("click",e=>{const b=e.target.closest(".add");if(b)addItem(b.dataset.n)});
+document.getElementById("packagesGrid").addEventListener("click",e=>{const b=e.target.closest("[data-pkg]");if(b)addItem(b.dataset.pkg)});
+document.getElementById("chips").addEventListener("click",e=>{const c=e.target.closest(".chip");if(c){filter=c.dataset.f;renderGrid()}});
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
+setLang(lang);
+</script>
+</body>
+</html>

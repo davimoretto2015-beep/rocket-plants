@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Rocket Plants — Logo options</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--forest:#0d241a;--cream:#f6f2e9;--muted:#5b6a61;--g-leaf:linear-gradient(120deg,#d4f57a,#6fcb6a 50%,#1f7a52);--g-flame:linear-gradient(120deg,#ff5a2a,#ff7a2e 45%,#ffb12e);--g-deep:linear-gradient(160deg,#0d241a,#0f3a2c 55%,#0f4a43)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--forest);font:15px/1.5 Inter,system-ui,sans-serif;padding:40px 16px}
+.wrap{max-width:1100px;margin:auto}
+h1{font:800 40px/1 "Bricolage Grotesque";letter-spacing:-.03em;margin:0 0 8px}
+p.sub{color:var(--muted);margin:0 0 32px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.opt{border-radius:24px;overflow:hidden;border:1px solid #dcd3c1;background:#fffdf8}
+.opt header{display:flex;justify-content:space-between;padding:14px 20px;font-weight:600;border-bottom:1px solid #ece5d6}
+.opt header span{color:var(--muted);font-weight:400}
+.pair{display:grid;grid-template-columns:1fr 1fr}
+.pair>div{height:170px;display:grid;place-items:center;padding:16px}
+.dark{background:var(--g-deep);color:var(--cream)}
+.word{font:800 26px/1 "Bricolage Grotesque";letter-spacing:-.04em;display:flex;align-items:center;gap:10px}
+.word em{font-style:normal;background:var(--g-leaf);-webkit-background-clip:text;background-clip:text;color:transparent}
+.light .word em{filter:brightness(.82) saturate(1.2)}
+.stack{display:flex;align-items:center;gap:12px}
+.stack b{display:block;font:800 26px/.9 "Bricolage Grotesque";letter-spacing:.02em;text-transform:uppercase}
+.stack b+b{background:var(--g-flame);-webkit-background-clip:text;background-clip:text;color:transparent}
+.badge{width:58px;height:58px;border-radius:18px;background:var(--g-leaf);display:grid;place-items:center;box-shadow:0 10px 24px -10px rgba(31,122,82,.8)}
+.dark .badge{box-shadow:0 10px 24px -10px rgba(195,239,106,.6)}
+.d-word{font:800 34px/1 "Bricolage Grotesque";letter-spacing:-.04em;display:flex;align-items:baseline}
+.d-word small{font:600 12px/1 Inter;letter-spacing:.32em;text-transform:uppercase;display:block;margin-top:6px;opacity:.7}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="lg-leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d4f57a"/><stop offset=".5" stop-color="#6fcb6a"/><stop offset="1" stop-color="#1f7a52"/></linearGradient>
+  <linearGradient id="lg-flame" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a2a"/><stop offset="1" stop-color="#ffc83a"/></linearGradient>
+  <linearGradient id="lg-orbit" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff5a2a" stop-opacity="0"/><stop offset=".6" stop-color="#ff7a2e"/><stop offset="1" stop-color="#ffb12e"/></linearGradient>
+  <symbol id="leafrocket" viewBox="0 0 48 48"><g transform="rotate(38 24 24) translate(0 -1)">
+    <path d="M24 32c-4 4-3.5 9 0 14 3.5-5 4-10 0-14z" fill="url(#lg-flame)"/>
+    <path d="M18.5 24c-5 1.6-6.6 6.4-6 10 2.6-2 5.6-3.2 8.6-3.8zM29.5 24c5 1.6 6.6 6.4 6 10-2.6-2-5.6-3.2-8.6-3.8z" fill="#1f6b45"/>
+    <path d="M24 1.5c9.5 7.5 10.5 23 0 32.5-10.5-9.5-9.5-25 0-32.5z" fill="url(#lg-leaf)"/>
+    <path d="M24 9v22M24 20l4.2-3.4M24 26l-4.2-3.4" stroke="#0d241a" stroke-opacity=".35" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+    <circle cx="24" cy="14" r="3.2" fill="#fffdf8" stroke="#0d241a" stroke-opacity=".25"/></g></symbol>
+  <symbol id="leafrocket-mono" viewBox="0 0 48 48"><g transform="rotate(38 24 24) translate(0 -1)" fill="#0d241a">
+    <path d="M24 32c-4 4-3.5 9 0 14 3.5-5 4-10 0-14z" fill="url(#lg-flame)"/>
+    <path d="M18.5 24c-5 1.6-6.6 6.4-6 10 2.6-2 5.6-3.2 8.6-3.8zM29.5 24c5 1.6 6.6 6.4 6 10-2.6-2-5.6-3.2-8.6-3.8z"/>
+    <path d="M24 1.5c9.5 7.5 10.5 23 0 32.5-10.5-9.5-9.5-25 0-32.5z"/>
+    <circle cx="24" cy="14" r="3.2" fill="#d4f57a"/></g></symbol>
+  <symbol id="orbit" viewBox="0 0 48 48">
+    <path d="M24 40V22" stroke="#1f6b45" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M24 26C14 26 9 19 9 10c9 0 15 5 15 16z" fill="url(#lg-leaf)"/>
+    <path d="M24 22c0-10 6-15 15-15 0 9-5 15-15 15z" fill="url(#lg-leaf)"/>
+    <ellipse cx="24" cy="24" rx="22" ry="8" transform="rotate(-20 24 24)" fill="none" stroke="url(#lg-orbit)" stroke-width="2.4"/>
+    <circle cx="44" cy="17" r="3" fill="#ffb12e"/>
+    <path d="M17 40h14l-2 6H19z" fill="#c9784a"/>
+  </symbol>
+</defs></svg>
+
+<div class="wrap">
+  <h1>Logo — 4 opções</h1>
+  <p class="sub">Cada opção no fundo claro e no escuro. A opção A é a que está aplicada no site agora.</p>
+  <div class="grid">
+
+    <div class="opt"><header>A · Folha-foguete <span>folha que vira foguete, com janelinha e chama</span></header>
+      <div class="pair">
+        <div class="light"><div class="word"><svg width="54" height="54"><use href="#leafrocket"/></svg><span>rocket<em>plants</em></span></div></div>
+        <div class="dark"><div class="word"><svg width="54" height="54"><use href="#leafrocket"/></svg><span>rocket<em>plants</em></span></div></div>
+      </div></div>
+
+    <div class="opt"><header>B · Selo <span>ícone em quadrado com degradê, nome empilhado</span></header>
+      <div class="pair">
+        <div class="light"><div class="stack"><div class="badge"><svg width="40" height="40"><use href="#leafrocket-mono"/></svg></div><div><b>Rocket</b><b>Plants</b></div></div></div>
+        <div class="dark"><div class="stack"><div class="badge"><svg width="40" height="40"><use href="#leafrocket-mono"/></svg></div><div><b>Rocket</b><b>Plants</b></div></div></div>
+      </div></div>
+
+    <div class="opt"><header>C · Órbita <span>broto num vaso com uma órbita em volta</span></header>
+      <div class="pair">
+        <div class="light"><div class="word"><svg width="52" height="52" style="overflow:visible"><use href="#orbit"/></svg><span>Rocket<em>Plants</em></span></div></div>
+        <div class="dark"><div class="word"><svg width="52" height="52" style="overflow:visible"><use href="#orbit"/></svg><span>Rocket<em>Plants</em></span></div></div>
+      </div></div>
+
+    <div class="opt"><header>D · Só nome <span>o “o” vira um vaso com broto, rastro de foguete</span></header>
+      <div class="pair">
+        <div class="light"><div><div class="d-word">r<svg width="30" height="34" viewBox="0 0 30 34" style="margin:0 1px"><path d="M15 18V9" stroke="#1f6b45" stroke-width="2.4" stroke-linecap="round"/><path d="M15 12C9 12 6 8 6 3c5 0 9 3 9 9z" fill="url(#lg-leaf)"/><path d="M15 11c0-6 3-9 9-9 0 5-3 9-9 9z" fill="url(#lg-leaf)"/><path d="M5 18h20l-3 14H8z" fill="url(#lg-flame)"/></svg>cket<span style="width:10px"></span>plants</div><small>Plant hire for events</small></div></div>
+        <div class="dark"><div><div class="d-word">r<svg width="30" height="34" viewBox="0 0 30 34" style="margin:0 1px"><path d="M15 18V9" stroke="#c3ef6a" stroke-width="2.4" stroke-linecap="round"/><path d="M15 12C9 12 6 8 6 3c5 0 9 3 9 9z" fill="url(#lg-leaf)"/><path d="M15 11c0-6 3-9 9-9 0 5-3 9-9 9z" fill="url(#lg-leaf)"/><path d="M5 18h20l-3 14H8z" fill="url(#lg-flame)"/></svg>cket<span style="width:10px"></span>plants</div><small>Plant hire for events</small></div></div>
+      </div></div>
+
+  </div>
+</div>
+</body>
+</html>

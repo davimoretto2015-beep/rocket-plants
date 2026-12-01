@@ -1,0 +1,355 @@
+{
+  "contact": {
+    "phone": "+34 600 000 000",
+    "email": "hola@rocketplants.es",
+    "whatsapp": "",
+    "instagram": "",
+    "linkedin": ""
+  },
+  "plants": [
+    {
+      "id": "kentia",
+      "name": {
+        "es": "Kentia",
+        "ca": "Kèntia",
+        "en": "Kentia Palm"
+      },
+      "latin": "Howea forsteriana",
+      "category": "floor",
+      "height": "1,6–1,8 m",
+      "price": 35,
+      "tag": {
+        "es": "Top ventas",
+        "ca": "La més venuda",
+        "en": "Bestseller"
+      },
+      "photo": "https://images.unsplash.com/photo-1768692857070-e57811d9ccaa?w=700&q=80&auto=format&fit=crop",
+      "visible": true
+    },
+    {
+      "id": "sanse",
+      "name": {
+        "es": "Sansevieria",
+        "ca": "Sansevièria",
+        "en": "Snake Plant"
+      },
+      "latin": "Dracaena trifasciata",
+      "category": "floor",
+      "height": "0,9–1,2 m",
+      "price": 22,
+      "tag": {
+        "es": "Poca luz",
+        "ca": "Poca llum",
+        "en": "Low light"
+      },
+      "photo": "https://images.unsplash.com/photo-1599009944997-3544a939813c?w=700&q=80&auto=format&fit=crop",
+      "visible": true
+    },
+    {
+      "id": "strel",
+      "name": {
+        "es": "Strelitzia",
+        "ca": "Strelitzia",
+        "en": "Bird of Paradise"
+      },
+      "latin": "Strelitzia nicolai",
+      "category": "floor",
+      "height": "1,2–1,5 m",
+      "price": 32,
+      "tag": {
+        "es": "",
+        "ca": "",
+        "en": ""
+      },
+      "photo": "https://images.unsplash.com/photo-1698659036245-35d318caeea5?w=700&q=80&auto=format&fit=crop",
+      "visible": true
+    },
+    {
+      "id": "lyrata",
+      "name": {
+        "es": "Ficus lyrata",
+        "ca": "Ficus lyrata",
+        "en": "Fiddle-leaf Fig"
+      },
+      "latin": "Ficus lyrata",
+      "category": "tree",
+      "height": "1,8–2,0 m",
+      "price": 42,
+      "tag": {
+        "es": "",
+        "ca": "",
+        "en": ""
+      },
+      "photo": "https://images.unsplash.com/photo-1545239705-1564e58b9e4a?w=700&q=80&auto=format&fit=crop",
+      "visible": true
+    },
+    {
+      "id": "olivo",
+      "name": {
+        "es": "Olivo",
+        "ca": "Olivera",
+        "en": "Olive Tree"
+      },
+      "latin": "Olea europaea",
+      "category": "tree",
+      "height": "1,6–2,2 m",
+      "price": 49,
+      "tag": {
+        "es": "Mediterráneo",
+        "ca": "Mediterrani",
+        "en": "Statement"
+      },
+      "photo": "https://images.unsplash.com/photo-1453904300235-0f2f60b15b5d?w=700&q=80&auto=format&fit=crop",
+      "visible": true
+    },
+    {
+      "id": "elastica",
+      "name": {
+        "es": "Ficus elastica",
+        "ca": "Ficus elastica",
+        "en": "Rubber Plant"
+      },
+      "latin": "Ficus elastica",
+      "category": "floor",
+      "height": "0,8–1,1 m",
+      "price": 24,
+      "tag": {
+        "es": "",
+        "ca": "",
+        "en": ""
+      },
+      "photo": "https://images.unsplash.com/photo-1550731827-6ec2951e3099?w=700&q=80&auto=format&fit=crop",
+      "visible": true
+    },
+    {
+      "id": "mesa",
+      "name": {
+        "es": "Suculentas de mesa",
+        "ca": "Suculentes de taula",
+        "en": "Table-top Succulents"
+      },
+      "latin": "Haworthia · Aloe",
+      "category": "table",
+      "height": "20–30 cm",
+      "price": 9,
+      "tag": {
+        "es": "Mesas de reunión",
+        "ca": "Taules de reunió",
+        "en": "Meeting tables"
+      },
+      "photo": "https://images.unsplash.com/photo-1509423350716-97f9360b4e09?w=700&q=80&auto=format&fit=crop",
+      "visible": true
+    },
+    {
+      "id": "vertical",
+      "name": {
+        "es": "Jardín vertical",
+        "ca": "Jardí vertical",
+        "en": "Vertical Garden Panel"
+      },
+      "latin": "1 × 2 m",
+      "category": "wall",
+      "height": "1 × 2 m",
+      "price": 110,
+      "tag": {
+        "es": "Para tu logo",
+        "ca": "Per al teu logo",
+        "en": "Branding-ready"
+      },
+      "photo": "https://images.unsplash.com/photo-1774440602181-a8f2d598c04f?w=700&q=80&auto=format&fit=crop",
+      "visible": true
+    }
+  ],
+  "packages": [
+    {
+      "id": "lift-off",
+      "name": "Lift-off",
+      "price": 85,
+      "featured": false,
+      "visible": true,
+      "size": {
+        "es": "Stand modular · hasta 3×3 m",
+        "ca": "Estand modular · fins a 3×3 m",
+        "en": "Shell scheme · up to 3×3 m"
+      },
+      "items": {
+        "es": [
+          "2 plantas de suelo (1,2–1,5 m)",
+          "2 plantas de mesa",
+          "Maceteros en negro o blanco",
+          "Entrega, montaje y recogida"
+        ],
+        "ca": [
+          "2 plantes de terra (1,2–1,5 m)",
+          "2 plantes de taula",
+          "Testos en negre o blanc",
+          "Lliurament, muntatge i recollida"
+        ],
+        "en": [
+          "2 floor plants (1.2–1.5 m)",
+          "2 table-top plants",
+          "Black or white planters",
+          "Delivery, install & collection"
+        ]
+      }
+    },
+    {
+      "id": "orbit",
+      "name": "Orbit",
+      "price": 260,
+      "featured": true,
+      "visible": true,
+      "size": {
+        "es": "Suelo libre · 4×4 a 6×6 m",
+        "ca": "Sòl lliure · 4×4 a 6×6 m",
+        "en": "Space only · 4×4 to 6×6 m"
+      },
+      "items": {
+        "es": [
+          "4 plantas grandes (hasta 1,8 m)",
+          "1 olivo o ficus",
+          "4 plantas de mesa para la zona de reuniones",
+          "Riego y cuidado diario"
+        ],
+        "ca": [
+          "4 plantes grans (fins a 1,8 m)",
+          "1 olivera o ficus",
+          "4 plantes de taula per a la zona de reunions",
+          "Reg i cura diària"
+        ],
+        "en": [
+          "4 statement floor plants (up to 1.8 m)",
+          "1 olive or ficus tree",
+          "4 table-top plants for the meeting area",
+          "Daily watering & care"
+        ]
+      }
+    },
+    {
+      "id": "moonshot",
+      "name": "Moonshot",
+      "price": 590,
+      "featured": false,
+      "visible": true,
+      "size": {
+        "es": "Stands grandes · 6×6 m o más",
+        "ca": "Estands grans · 6×6 m o més",
+        "en": "Large builds · 6×6 m +"
+      },
+      "items": {
+        "es": [
+          "Jardín vertical o panel de musgo",
+          "Árboles, maceteros y plantas según plano",
+          "Distribución a partir del render del stand",
+          "Estilista en el montaje"
+        ],
+        "ca": [
+          "Jardí vertical o panell de molsa",
+          "Arbres, testos i plantes segons plànol",
+          "Distribució a partir del render de l'estand",
+          "Estilista al muntatge"
+        ],
+        "en": [
+          "Vertical garden or moss panel",
+          "Trees, planters & floor plants to plan",
+          "Layout drawn from your stand render",
+          "On-site stylist at build-up"
+        ]
+      }
+    }
+  ],
+  "venues": [
+    {
+      "name": "Fira de Barcelona · Gran Via",
+      "city": "L'Hospitalet, Barcelona",
+      "delivery": 0,
+      "visible": true
+    },
+    {
+      "name": "Fira de Barcelona · Montjuïc",
+      "city": "Barcelona",
+      "delivery": 0,
+      "visible": true
+    },
+    {
+      "name": "CCIB",
+      "city": "Barcelona",
+      "delivery": 0,
+      "visible": true
+    },
+    {
+      "name": "Palau Firal i de Congressos",
+      "city": "Tarragona",
+      "delivery": 60,
+      "visible": true
+    },
+    {
+      "name": "Palau de Congressos de Girona",
+      "city": "Girona",
+      "delivery": 70,
+      "visible": true
+    },
+    {
+      "name": "Fira de Lleida",
+      "city": "Lleida",
+      "delivery": 80,
+      "visible": true
+    },
+    {
+      "name": "Feria Valencia",
+      "city": "Valencia",
+      "delivery": 220,
+      "visible": true
+    },
+    {
+      "name": "IFEMA Madrid",
+      "city": "Madrid",
+      "delivery": 290,
+      "visible": true
+    }
+  ],
+  "gallery": [
+    {
+      "photo": "https://images.unsplash.com/photo-1761971975065-8e1fcf101303?w=700&q=80&auto=format&fit=crop",
+      "title": "Fira Gran Via",
+      "caption": "Stand 3C-210 · 2026",
+      "stock": true,
+      "visible": true
+    },
+    {
+      "photo": "https://images.unsplash.com/photo-1760863264489-b051feacddaf?w=700&q=80&auto=format&fit=crop",
+      "title": "IFEMA Madrid",
+      "caption": "Pabellón 8 · 2026",
+      "stock": true,
+      "visible": true
+    },
+    {
+      "photo": "https://images.unsplash.com/photo-1774921676536-12e96b39238c?w=700&q=80&auto=format&fit=crop",
+      "title": "CCIB",
+      "caption": "Hall A · 2026",
+      "stock": true,
+      "visible": true
+    },
+    {
+      "photo": "https://images.unsplash.com/photo-1774440602181-a8f2d598c04f?w=700&q=80&auto=format&fit=crop",
+      "title": "Fira Montjuïc",
+      "caption": "Palau 2 · 2026",
+      "stock": true,
+      "visible": true
+    },
+    {
+      "photo": "https://images.unsplash.com/photo-1718220268527-4477fd170775?w=700&q=80&auto=format&fit=crop",
+      "title": "Palau Firal Tarragona",
+      "caption": "2026",
+      "stock": true,
+      "visible": true
+    },
+    {
+      "photo": "https://images.unsplash.com/photo-1786295259311-8edeec64bb7a?w=700&q=80&auto=format&fit=crop",
+      "title": "Feria Valencia",
+      "caption": "Nivel 2 · 2026",
+      "stock": true,
+      "visible": true
+    }
+  ]
+}

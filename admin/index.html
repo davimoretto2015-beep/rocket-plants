@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Rocket Plants Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --rp-forest:#0d241a;--rp-forest-2:#123a2b;--rp-leaf:#2f8a55;--rp-lime:#c3ef6a;--rp-flame:#ff5a2a;--rp-amber:#ffb12e;
+  --rp-cream:#f6f2e9;--rp-sand:#ece5d6;--rp-ink:#14201a;--rp-muted:#5b6a61;--rp-line:#dcd3c1;--rp-white:#fffdf8;--rp-danger:#c8372d;
+  --g-flame:linear-gradient(120deg,#ff5a2a,#ff7a2e 45%,#ffb12e);
+  --g-leaf:linear-gradient(120deg,#d4f57a,#7fd36b 45%,#2f9a6a);
+  --g-deep:linear-gradient(160deg,#0d241a,#0f3a2c 55%,#0f4a43);
+  --display:"Bricolage Grotesque",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--rp-cream);color:var(--rp-ink);font:14px/1.5 var(--body);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;margin:0}
+.hidden{display:none!important}
+
+/* top */
+.top{position:sticky;top:0;z-index:30;background:var(--g-deep);color:var(--rp-cream)}
+.top .row{display:flex;align-items:center;gap:16px;padding:12px 20px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;font:800 19px/1 var(--display);letter-spacing:-.04em;text-decoration:none;color:inherit}
+.brand em{font-style:normal;background:var(--g-leaf);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand small{font:600 11px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--rp-lime);margin-left:6px;padding:5px 8px;border-radius:999px;background:rgba(195,239,106,.12)}
+.spacer{flex:1}
+.who{font-size:12px;color:#a9bfae;display:flex;align-items:center;gap:8px}
+.who i{width:8px;height:8px;border-radius:50%;background:#7f8d83}
+.who.on i{background:#57d16f;box-shadow:0 0 0 4px rgba(87,209,111,.2)}
+.tabs{display:flex;gap:4px;padding:0 16px;overflow-x:auto}
+.tab{border:0;background:transparent;color:#a9bfae;padding:12px 14px;font-weight:600;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+.tab.on{color:var(--rp-cream);border-image:var(--g-leaf) 1;border-bottom:3px solid}
+.tab .n{font-weight:500;opacity:.6;margin-left:4px}
+
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:10px 16px;font-weight:600;cursor:pointer;white-space:nowrap;text-decoration:none;transition:transform .12s,opacity .12s}
+.btn:hover{transform:translateY(-1px)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn-flame{background:var(--g-flame);color:#fff;box-shadow:0 8px 20px -10px rgba(255,90,42,.8)}
+.btn-leaf{background:var(--g-leaf);color:var(--rp-forest)}
+.btn-dark{background:var(--rp-forest);color:var(--rp-cream)}
+.btn-ghost{background:transparent;box-shadow:inset 0 0 0 1.5px currentColor}
+.btn-quiet{background:rgba(13,36,26,.06)}
+.top .btn-ghost{color:var(--rp-cream)}
+.badge{min-width:20px;height:20px;border-radius:10px;background:#fff;color:var(--rp-flame);font:700 11px/20px var(--body);text-align:center;padding:0 6px}
+
+main{max-width:1180px;margin:0 auto;padding:24px 20px 80px}
+.toolbar{display:flex;gap:10px;align-items:center;margin-bottom:16px;flex-wrap:wrap}
+.toolbar h2{font-size:28px;margin-right:auto}
+.search{padding:10px 14px;border-radius:999px;border:1.5px solid var(--rp-line);background:var(--rp-white);min-width:200px}
+select.pill{padding:10px 14px;border-radius:999px;border:1.5px solid var(--rp-line);background:var(--rp-white)}
+.notice{background:linear-gradient(135deg,#fff3d6,#ffe2d1);border:1px solid #f4c9a6;border-radius:14px;padding:12px 16px;margin-bottom:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.notice b{color:#a4400f}
+
+/* list */
+.list{display:grid;gap:8px}
+.item{display:grid;grid-template-columns:auto 56px 1fr auto auto;gap:14px;align-items:center;background:var(--rp-white);border:1px solid var(--rp-line);border-radius:16px;padding:10px 12px;cursor:pointer;transition:box-shadow .15s,border-color .15s}
+.item:hover{border-color:#b9d59a;box-shadow:0 10px 24px -16px rgba(13,36,26,.4)}
+.item.off{opacity:.5}
+.item .thumb{width:56px;height:56px;border-radius:12px;object-fit:cover;background:var(--g-leaf)}
+.item .noimg{width:56px;height:56px;border-radius:12px;background:var(--g-leaf);display:grid;place-items:center;font:800 18px var(--display);color:var(--rp-forest)}
+.item .t{font:700 16px/1.2 var(--display)}
+.item .s{color:var(--rp-muted);font-size:12px;margin-top:2px}
+.item .meta{font:800 18px var(--display);white-space:nowrap}
+.item .meta small{font:400 11px var(--body);color:var(--rp-muted)}
+.chip{display:inline-block;font:600 10px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;padding:5px 8px;border-radius:999px;background:var(--rp-sand);color:var(--rp-forest);margin-left:6px;vertical-align:2px}
+.chip.feat{background:var(--g-flame);color:#fff}
+.chip.hid{background:#e3e0da;color:#6f6a62}
+.acts{display:flex;gap:4px}
+.ic{width:32px;height:32px;border-radius:10px;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;color:var(--rp-muted)}
+.ic:hover{background:var(--rp-sand);color:var(--rp-forest)}
+.ic.danger:hover{background:#fbe3e0;color:var(--rp-danger)}
+.grip{display:flex;flex-direction:column}
+.grip .ic{height:22px}
+.empty{padding:48px;text-align:center;color:var(--rp-muted);border:1.5px dashed var(--rp-line);border-radius:18px}
+@media (max-width:700px){.item{grid-template-columns:56px 1fr auto}.item .grip,.item .acts{display:none}}
+
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(13,36,26,.4);backdrop-filter:blur(2px);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--rp-cream);z-index:41;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column;box-shadow:-30px 0 60px -30px rgba(0,0,0,.4)}
+.drawer.on{transform:none}
+.drawer header{padding:18px 22px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--rp-line);background:var(--rp-white)}
+.drawer header h3{font-size:22px;margin-right:auto}
+.drawer .body{padding:20px 22px;overflow:auto;flex:1;display:grid;gap:16px;align-content:start}
+.drawer footer{padding:14px 22px;border-top:1px solid var(--rp-line);display:flex;gap:10px;justify-content:space-between;background:var(--rp-white)}
+.f{display:grid;gap:6px}
+.f>label,.f>.lbl{font-size:12px;font-weight:600;color:var(--rp-forest)}
+.f .hint{font-size:12px;color:var(--rp-muted)}
+.in{width:100%;padding:10px 12px;border-radius:10px;border:1.5px solid var(--rp-line);background:var(--rp-white)}
+.in:focus{outline:none;border-color:var(--rp-leaf)}
+textarea.in{min-height:96px;resize:vertical}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tri .lang{position:relative}
+.tri .lang span{position:absolute;top:-7px;left:10px;font:700 10px/1 var(--body);background:var(--rp-cream);padding:2px 5px;border-radius:4px;color:var(--rp-leaf)}
+.tri .lang .in{padding-top:12px}
+.tri.stack{grid-template-columns:1fr}
+@media (max-width:520px){.tri{grid-template-columns:1fr}}
+.switch{display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:500}
+.switch input{display:none}
+.switch .k{width:40px;height:24px;border-radius:12px;background:#d3cdbf;position:relative;transition:background .2s;flex:none}
+.switch .k::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.switch input:checked+.k{background:var(--g-leaf)}
+.switch input:checked+.k::after{transform:translateX(16px)}
+.photo{display:grid;grid-template-columns:140px 1fr;gap:14px;align-items:start}
+.photo .pv{width:140px;aspect-ratio:1/1.1;border-radius:14px;object-fit:cover;background:var(--g-leaf)}
+.photo .ops{display:grid;gap:8px}
+.drop{border:1.5px dashed #b9d59a;border-radius:12px;padding:14px;text-align:center;color:var(--rp-muted);cursor:pointer;background:linear-gradient(135deg,#f1f8e6,var(--rp-cream))}
+.drop.over{border-color:var(--rp-leaf);color:var(--rp-forest)}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+/* table (venues) */
+table.tbl{width:100%;border-collapse:separate;border-spacing:0 8px}
+.tbl th{text-align:left;font:600 11px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--rp-muted);padding:0 8px}
+.tbl td{background:var(--rp-white);padding:8px;border-top:1px solid var(--rp-line);border-bottom:1px solid var(--rp-line)}
+.tbl td:first-child{border-left:1px solid var(--rp-line);border-radius:14px 0 0 14px}
+.tbl td:last-child{border-right:1px solid var(--rp-line);border-radius:0 14px 14px 0}
+.tbl .in{padding:8px 10px}
+.tbl tr.off td{opacity:.55}
+@media (max-width:700px){.tbl thead{display:none}.tbl tr{display:grid;grid-template-columns:1fr 1fr;background:var(--rp-white);border:1px solid var(--rp-line);border-radius:14px;margin-bottom:8px;padding:6px}.tbl td{border:0!important;border-radius:0!important;padding:4px}}
+
+/* card (contact) */
+.card{background:var(--rp-white);border:1px solid var(--rp-line);border-radius:20px;padding:22px;display:grid;gap:16px;max-width:640px}
+
+/* modal + toast */
+.modal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:radial-gradient(60% 70% at 85% 10%,rgba(195,239,106,.2),transparent 60%),radial-gradient(50% 60% at 10% 100%,rgba(255,122,46,.2),transparent 60%),var(--g-deep)}
+.modal .box{background:var(--rp-cream);border-radius:26px;padding:30px;width:min(480px,100%);display:grid;gap:16px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+.modal h1{font-size:30px}
+.modal p{margin:0;color:var(--rp-muted)}
+.modal ol{margin:0;padding-left:18px;color:var(--rp-muted);font-size:13px;display:grid;gap:4px}
+.modal .err{color:var(--rp-danger);font-weight:600;font-size:13px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;background:var(--rp-forest);color:var(--rp-cream);padding:12px 18px;border-radius:999px;z-index:70;transition:all .25s;font-weight:500;box-shadow:0 16px 40px -12px rgba(0,0,0,.5);max-width:calc(100% - 32px)}
+.toast.on{transform:translate(-50%,0);opacity:1}
+.toast.err{background:var(--rp-danger)}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="lg-leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d4f57a"/><stop offset=".5" stop-color="#6fcb6a"/><stop offset="1" stop-color="#1f7a52"/></linearGradient>
+    <linearGradient id="lg-flame" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a2a"/><stop offset="1" stop-color="#ffc83a"/></linearGradient>
+    <symbol id="mark" viewBox="0 0 48 48"><g transform="rotate(38 24 24) translate(0 -1)">
+      <path d="M24 32c-4 4-3.5 9 0 14 3.5-5 4-10 0-14z" fill="url(#lg-flame)"/>
+      <path d="M18.5 24c-5 1.6-6.6 6.4-6 10 2.6-2 5.6-3.2 8.6-3.8zM29.5 24c5 1.6 6.6 6.4 6 10-2.6-2-5.6-3.2-8.6-3.8z" fill="#1f6b45"/>
+      <path d="M24 1.5c9.5 7.5 10.5 23 0 32.5-10.5-9.5-9.5-25 0-32.5z" fill="url(#lg-leaf)"/>
+      <circle cx="24" cy="14" r="3.2" fill="#fffdf8"/></g></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.1A10 10 0 0112 5c6 0 10 7 10 7a17 17 0 01-3.2 3.9M6.6 6.6C3.8 8.4 2 12 2 12s4 7 10 7a9.6 9.6 0 004.4-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<!-- sign in -->
+<div class="modal" id="login">
+  <div class="box">
+    <div class="brand" style="color:var(--rp-forest)"><svg width="34" height="34"><use href="#mark"/></svg><span>rocket<em>plants</em></span><small style="color:var(--rp-leaf);background:rgba(47,138,85,.12)">Admin</small></div>
+    <h1>Manage the catalogue</h1>
+    <p>Edit plants, packages, venues, gallery and contact details. Changes go live on the website about a minute after you publish.</p>
+    <div class="f">
+      <label for="tokenIn">GitHub access token</label>
+      <input class="in" id="tokenIn" type="password" autocomplete="off" placeholder="github_pat_…">
+      <label class="switch"><input type="checkbox" id="remember" checked><span class="k"></span>Remember on this device</label>
+    </div>
+    <details>
+      <summary style="cursor:pointer;font-weight:600">How do I get a token?</summary>
+      <ol style="margin-top:8px">
+        <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub › Fine-grained tokens › Generate new token</a>.</li>
+        <li>Repository access: <b>Only select repositories</b> › <b>rocket-plants</b>.</li>
+        <li>Permissions › Repository › <b>Contents: Read and write</b>.</li>
+        <li>Generate, copy the token and paste it above.</li>
+      </ol>
+    </details>
+    <div class="err hidden" id="loginErr"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn btn-flame" id="signIn">Sign in</button>
+      <button class="btn btn-quiet" id="readOnly">Browse read-only</button>
+    </div>
+  </div>
+</div>
+
+<div class="top">
+  <div class="row">
+    <a class="brand" href="../" target="_blank" rel="noopener"><svg width="30" height="30"><use href="#mark"/></svg><span>rocket<em>plants</em></span><small>Admin</small></a>
+    <span class="spacer"></span>
+    <span class="who" id="who"><i></i><span>Read-only</span></span>
+    <a class="btn btn-ghost" href="../" target="_blank" rel="noopener">View site ↗</a>
+    <button class="btn btn-quiet hidden" id="signOut" style="color:var(--rp-cream);background:rgba(255,255,255,.08)">Sign out</button>
+    <button class="btn btn-flame" id="publish" disabled>Publish <span class="badge hidden" id="dirtyN">0</span></button>
+  </div>
+  <nav class="tabs" id="tabs"></nav>
+</div>
+
+<main id="main"></main>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <header><h3 id="dTitle">Edit</h3><button class="ic" id="dClose" aria-label="Close"><svg width="18" height="18"><use href="#i-x"/></svg></button></header>
+  <div class="body" id="dBody"></div>
+  <footer><button class="btn btn-quiet" id="dDelete" style="color:var(--rp-danger)">Delete</button><button class="btn btn-dark" id="dDone">Done</button></footer>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const OWNER="davimoretto2015-beep",REPO="rocket-plants",BRANCH="main",DATA="data/catalog.json";
+const API=`https://api.github.com/repos/${OWNER}/${REPO}/contents/`;
+const LANGS=["es","ca","en"];
+const CATS={floor:"Floor plant",tree:"Tree",table:"Table-top",wall:"Vertical garden"};
+
+const SCHEMA={
+  plants:{label:"Plants",one:"plant",
+    fields:[["photo","photo","Photo"],["name","i18n","Name"],["latin","text","Botanical name / subtitle"],["category","select","Category",CATS],
+            ["height","text","Height / size","e.g. 1,6–1,8 m"],["price","number","Price (€ per show)"],["tag","i18n","Badge (optional)","Small label on the photo, e.g. Bestseller"],["visible","bool","Show on website"]],
+    blank:()=>({id:"p"+Date.now().toString(36),name:{es:"",ca:"",en:""},latin:"",category:"floor",height:"",price:0,tag:{es:"",ca:"",en:""},photo:"",visible:true}),
+    title:x=>x.name.es||x.name.en||"Untitled plant",sub:x=>[x.name.en,CATS[x.category],x.height].filter(Boolean).join(" · "),meta:x=>`${x.price} €<small> / show</small>`},
+  packages:{label:"Packages",one:"package",
+    fields:[["name","text","Name"],["price","number","Price (€ per show)"],["featured","bool","Highlight as “Most booked”"],["size","i18n","Stand size line"],
+            ["items","i18nlist","What's included","One item per line"],["visible","bool","Show on website"]],
+    blank:()=>({id:"k"+Date.now().toString(36),name:"",price:0,featured:false,size:{es:"",ca:"",en:""},items:{es:[],ca:[],en:[]},visible:true}),
+    title:x=>x.name||"Untitled package",sub:x=>x.size.es,meta:x=>`${x.price} €<small> / show</small>`},
+  gallery:{label:"Gallery",one:"photo",
+    fields:[["photo","photo","Photo"],["title","text","Title","e.g. Fira Gran Via"],["caption","text","Caption","e.g. Stand 3C-210 · 2026"],
+            ["stock","bool","Illustrative photo (adds “Example” / “stock photo”)"],["visible","bool","Show on website"]],
+    blank:()=>({photo:"",title:"",caption:"",stock:false,visible:true}),
+    title:x=>x.title||"Untitled",sub:x=>x.caption,meta:()=>""},
+};
+
+let token="",canWrite=false,data=null,saved="",tab="plants",editing=null,q="",cat="all";
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const src=p=>!p?"":/^(https?:|data:|blob:)/.test(p)?p:"../"+p;
+const clone=o=>JSON.parse(JSON.stringify(o));
+function toast(msg,err){const t=$("#toast");t.textContent=msg;t.classList.toggle("err",!!err);t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),err?6000:3200)}
+
+/* ---------- GitHub ---------- */
+const b64=str=>{const b=new TextEncoder().encode(str);let s="";for(let i=0;i<b.length;i+=0x8000)s+=String.fromCharCode(...b.subarray(i,i+0x8000));return btoa(s)};
+const unb64=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,"")),c=>c.charCodeAt(0)));
+async function gh(path,opts={}){
+  const r=await fetch(path.startsWith("http")?path:API+path,{...opts,cache:"no-store",headers:{Accept:"application/vnd.github+json",Authorization:`Bearer ${token}`,...(opts.headers||{})}});
+  if(!r.ok){const e=await r.json().catch(()=>({}));throw Object.assign(new Error(e.message||r.statusText),{status:r.status})}
+  return r.json();
+}
+let dataSha=null;
+async function loadData(){
+  if(token){
+    const f=await gh(`${DATA}?ref=${BRANCH}`);dataSha=f.sha;return JSON.parse(unb64(f.content));
+  }
+  const r=await fetch("../"+DATA,{cache:"no-cache"});return r.json();
+}
+async function signIn(t,remember){
+  token=t.trim();
+  const repo=await gh(`https://api.github.com/repos/${OWNER}/${REPO}`);
+  if(!repo.permissions||!repo.permissions.push)throw new Error("This token can read the repository but not write to it. Give it “Contents: Read and write”.");
+  canWrite=true;
+  try{remember?localStorage.setItem("rp-admin-token",token):localStorage.removeItem("rp-admin-token")}catch(e){}
+}
+
+/* ---------- state ---------- */
+function dirtyCount(){
+  if(!data)return 0;const a=JSON.parse(saved);let n=0;
+  for(const k of ["plants","packages","venues","gallery"]){const A=a[k]||[],B=data[k]||[];if(A.length!==B.length)n+=Math.abs(A.length-B.length);for(let i=0;i<Math.min(A.length,B.length);i++)if(JSON.stringify(A[i])!==JSON.stringify(B[i]))n++}
+  if(JSON.stringify(a.contact)!==JSON.stringify(data.contact))n++;
+  return n;
+}
+function refreshTop(){
+  const n=dirtyCount();
+  $("#dirtyN").textContent=n;$("#dirtyN").classList.toggle("hidden",!n);
+  $("#publish").disabled=!canWrite||!n;
+  $("#publish").title=canWrite?"":"Sign in with a token to publish";
+  const w=$("#who");w.classList.toggle("on",canWrite);w.querySelector("span").textContent=canWrite?"Signed in · can publish":"Read-only";
+  $("#signOut").classList.toggle("hidden",!canWrite);
+  $("#tabs").innerHTML=[["plants"],["packages"],["venues","Venues"],["gallery"],["contact","Contact"]].map(([k,l])=>{
+    const c=Array.isArray(data[k])?`<span class="n">${data[k].length}</span>`:"";
+    return `<button class="tab ${k===tab?"on":""}" data-tab="${k}">${l||SCHEMA[k].label}${c}</button>`}).join("");
+}
+function changed(){refreshTop();render(false)}
+window.addEventListener("beforeunload",e=>{if(dirtyCount()){e.preventDefault();e.returnValue=""}});
+
+/* ---------- render ---------- */
+function render(full=true){
+  const m=$("#main");
+  if(tab==="venues")return renderVenues(m);
+  if(tab==="contact")return full&&renderContact(m);
+  const S=SCHEMA[tab],arr=data[tab];
+  const rows=arr.map((x,i)=>({x,i})).filter(({x})=>(tab!=="plants"||cat==="all"||x.category===cat)&&(!q||JSON.stringify(x).toLowerCase().includes(q)));
+  const prevSearch=document.activeElement&&document.activeElement.id==="q";
+  m.innerHTML=`
+    ${!canWrite?`<div class="notice"><b>Read-only.</b> You can try edits here, but you need to sign in with a token to publish them. <button class="btn btn-dark" onclick="showLogin()">Sign in</button></div>`:""}
+    <div class="toolbar">
+      <h2>${S.label}</h2>
+      <input class="search" id="q" placeholder="Search…" value="${esc(q)}">
+      ${tab==="plants"?`<select class="pill" id="cat"><option value="all">All categories</option>${Object.entries(CATS).map(([k,v])=>`<option value="${k}" ${k===cat?"selected":""}>${v}</option>`).join("")}</select>`:""}
+      <button class="btn btn-leaf" id="add">+ Add ${S.one}</button>
+    </div>
+    ${rows.length?`<div class="list">${rows.map(({x,i})=>`
+      <div class="item ${x.visible===false?"off":""}" data-i="${i}">
+        <div class="grip"><button class="ic" data-act="up" title="Move up"><svg width="16" height="16"><use href="#i-up"/></svg></button><button class="ic" data-act="down" title="Move down"><svg width="16" height="16"><use href="#i-down"/></svg></button></div>
+        ${"photo" in x?(x.photo?`<img class="thumb" src="${esc(src(x.photo))}" alt="">`:`<div class="noimg">?</div>`):`<div class="noimg">${esc((S.title(x)[0]||"?").toUpperCase())}</div>`}
+        <div><div class="t">${esc(S.title(x))}${x.featured?`<span class="chip feat">Featured</span>`:""}${x.visible===false?`<span class="chip hid">Hidden</span>`:""}</div><div class="s">${esc(S.sub(x)||"")}</div></div>
+        <div class="meta">${S.meta(x)}</div>
+        <div class="acts">
+          <button class="ic" data-act="vis" title="${x.visible===false?"Show":"Hide"} on website"><svg width="18" height="18"><use href="#${x.visible===false?"i-eyeoff":"i-eye"}"/></svg></button>
+          <button class="ic" data-act="dup" title="Duplicate"><svg width="18" height="18"><use href="#i-copy"/></svg></button>
+          <button class="ic danger" data-act="del" title="Delete"><svg width="18" height="18"><use href="#i-trash"/></svg></button>
+        </div>
+      </div>`).join("")}</div>`:`<div class="empty">Nothing here yet.</div>`}`;
+  if(prevSearch){const s=$("#q");s.focus();s.setSelectionRange(s.value.length,s.value.length)}
+}
+function renderVenues(m){
+  const focus=document.activeElement&&document.activeElement.dataset.vf?[document.activeElement.closest("tr").dataset.i,document.activeElement.dataset.vf]:null;
+  m.innerHTML=`
+    ${!canWrite?`<div class="notice"><b>Read-only.</b> Sign in with a token to publish changes. <button class="btn btn-dark" onclick="showLogin()">Sign in</button></div>`:""}
+    <div class="toolbar"><h2>Venues & delivery</h2><button class="btn btn-leaf" id="add">+ Add venue</button></div>
+    <p style="color:var(--rp-muted);margin:-6px 0 6px">Delivery + collection price in €. Use 0 for “Free over 200 €”.</p>
+    <table class="tbl"><thead><tr><th></th><th>Venue</th><th>City</th><th>Delivery €</th><th></th></tr></thead><tbody>
+    ${data.venues.map((v,i)=>`<tr data-i="${i}" class="${v.visible===false?"off":""}">
+      <td style="width:40px"><div class="grip"><button class="ic" data-act="up"><svg width="16" height="16"><use href="#i-up"/></svg></button><button class="ic" data-act="down"><svg width="16" height="16"><use href="#i-down"/></svg></button></div></td>
+      <td><input class="in" data-vf="name" value="${esc(v.name)}"></td>
+      <td><input class="in" data-vf="city" value="${esc(v.city)}"></td>
+      <td style="width:120px"><input class="in" data-vf="delivery" type="number" min="0" step="5" value="${esc(v.delivery)}"></td>
+      <td style="width:84px"><div class="acts"><button class="ic" data-act="vis" title="Show / hide"><svg width="18" height="18"><use href="#${v.visible===false?"i-eyeoff":"i-eye"}"/></svg></button><button class="ic danger" data-act="del" title="Delete"><svg width="18" height="18"><use href="#i-trash"/></svg></button></div></td>
+    </tr>`).join("")}</tbody></table>`;
+  if(focus){const el=m.querySelector(`tr[data-i="${focus[0]}"] [data-vf="${focus[1]}"]`);if(el){el.focus();const L=el.value.length;try{el.setSelectionRange(L,L)}catch(e){}}}
+}
+function renderContact(m){
+  const c=data.contact;
+  const fld=(k,l,h)=>`<div class="f"><label>${l}</label><input class="in" data-cf="${k}" value="${esc(c[k])}" placeholder="${h||""}"></div>`;
+  m.innerHTML=`
+    ${!canWrite?`<div class="notice"><b>Read-only.</b> Sign in with a token to publish changes. <button class="btn btn-dark" onclick="showLogin()">Sign in</button></div>`:""}
+    <div class="toolbar"><h2>Contact details</h2></div>
+    <div class="card">${fld("phone","Phone","+34 …")}${fld("email","Email","hola@rocketplants.es")}${fld("whatsapp","WhatsApp number","+34 …")}${fld("instagram","Instagram URL","https://instagram.com/…")}${fld("linkedin","LinkedIn URL","https://linkedin.com/company/…")}</div>`;
+}
+
+/* ---------- drawer ---------- */
+function field(x,[k,type,label,extra],idx){
+  const id=`f${idx}`;
+  const hint=typeof extra==="string"?`<div class="hint">${esc(extra)}</div>`:"";
+  if(type==="text"||type==="number")return `<div class="f"><label for="${id}">${label}</label><input class="in" id="${id}" data-k="${k}" type="${type}" ${type==="number"?'min="0" step="1"':""} value="${esc(x[k])}" placeholder="${type==="text"&&extra?esc(extra):""}"></div>`;
+  if(type==="select")return `<div class="f"><label for="${id}">${label}</label><select class="in" id="${id}" data-k="${k}">${Object.entries(extra).map(([v,l])=>`<option value="${v}" ${x[k]===v?"selected":""}>${l}</option>`).join("")}</select></div>`;
+  if(type==="bool")return `<label class="switch"><input type="checkbox" data-k="${k}" ${x[k]!==false&&x[k]?"checked":""}><span class="k"></span>${label}</label>`;
+  if(type==="i18n")return `<div class="f"><span class="lbl">${label}</span>${hint}<div class="tri">${LANGS.map(l=>`<div class="lang"><span>${l.toUpperCase()}</span><input class="in" data-k="${k}" data-l="${l}" value="${esc((x[k]||{})[l])}"></div>`).join("")}</div></div>`;
+  if(type==="i18nlist")return `<div class="f"><span class="lbl">${label}</span>${hint}<div class="tri stack">${LANGS.map(l=>`<div class="lang"><span>${l.toUpperCase()}</span><textarea class="in" data-k="${k}" data-l="${l}" data-list="1">${esc(((x[k]||{})[l]||[]).join("\n"))}</textarea></div>`).join("")}</div></div>`;
+  if(type==="photo")return `<div class="f"><span class="lbl">${label}</span><div class="photo">
+      <img class="pv" id="pv" src="${esc(src(x.photo))}" alt="" ${x.photo?"":'style="visibility:hidden"'}>
+      <div class="ops"><label class="drop" id="drop"><input type="file" accept="image/*" id="file" hidden>Drop a photo here or <b>choose a file</b><br><small>Resized to 1200 px automatically</small></label>
+      <input class="in" data-k="photo" placeholder="…or paste an image URL" value="${/^data:/.test(x.photo)?"":esc(x.photo)}">
+      ${/^data:/.test(x.photo)?`<div class="hint">New photo, uploaded when you publish.</div>`:""}</div></div></div>`;
+  return "";
+}
+function openDrawer(i){
+  editing=i;const S=SCHEMA[tab],x=data[tab][i];
+  $("#dTitle").textContent=`Edit ${S.one}`;
+  $("#dBody").innerHTML=S.fields.map((f,j)=>field(x,f,j)).join("");
+  $("#drawer").classList.add("on");$("#scrim").classList.add("on");$("#drawer").setAttribute("aria-hidden","false");
+  const file=$("#file");
+  if(file){
+    const drop=$("#drop");
+    file.onchange=()=>file.files[0]&&setPhoto(file.files[0]);
+    drop.ondragover=e=>{e.preventDefault();drop.classList.add("over")};
+    drop.ondragleave=()=>drop.classList.remove("over");
+    drop.ondrop=e=>{e.preventDefault();drop.classList.remove("over");const f=e.dataTransfer.files[0];if(f)setPhoto(f)};
+  }
+}
+function closeDrawer(){editing=null;$("#drawer").classList.remove("on");$("#scrim").classList.remove("on");$("#drawer").setAttribute("aria-hidden","true")}
+async function setPhoto(f){
+  if(!/^image\//.test(f.type))return toast("That file isn't an image.",true);
+  const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=URL.createObjectURL(f)});
+  const k=Math.min(1,1200/Math.max(img.width,img.height)),c=document.createElement("canvas");
+  c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+  URL.revokeObjectURL(img.src);
+  data[tab][editing].photo=c.toDataURL("image/jpeg",.82);
+  openDrawer(editing);changed();
+}
+$("#dBody").addEventListener("input",e=>{
+  const el=e.target,k=el.dataset.k;if(!k||editing==null)return;
+  const x=data[tab][editing];
+  if(el.dataset.l){x[k]=x[k]||{};x[k][el.dataset.l]=el.dataset.list?el.value.split("\n").map(s=>s.trim()).filter(Boolean):el.value}
+  else if(el.type==="checkbox")x[k]=el.checked;
+  else if(el.type==="number")x[k]=el.value===""?0:Number(el.value);
+  else x[k]=el.value;
+  if(k==="photo"){const pv=$("#pv");pv.src=src(el.value);pv.style.visibility=el.value?"visible":"hidden"}
+  changed();
+});
+$("#dClose").onclick=$("#dDone").onclick=$("#scrim").onclick=closeDrawer;
+$("#dDelete").onclick=()=>{if(editing!=null&&removeAt(editing))closeDrawer()};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&editing!=null)closeDrawer()});
+
+/* ---------- list actions ---------- */
+function removeAt(i){
+  const S=SCHEMA[tab],x=data[tab][i],label=S?S.title(x):x.name;
+  if(!confirm(`Delete “${label}”? It disappears from the website when you publish.`))return false;
+  data[tab].splice(i,1);changed();return true;
+}
+function act(a,i){
+  const arr=data[tab];
+  if(a==="up"&&i>0)[arr[i-1],arr[i]]=[arr[i],arr[i-1]];
+  else if(a==="down"&&i<arr.length-1)[arr[i+1],arr[i]]=[arr[i],arr[i+1]];
+  else if(a==="vis")arr[i].visible=arr[i].visible===false;
+  else if(a==="dup"){const c=clone(arr[i]);if(c.id)c.id+="-"+Date.now().toString(36).slice(-4);if(c.name&&typeof c.name==="object")for(const l of LANGS)c.name[l]=c.name[l]?c.name[l]+" (copy)":"";else if(typeof c.name==="string")c.name+=" (copy)";arr.splice(i+1,0,c)}
+  else if(a==="del")return removeAt(i);
+  else return;
+  changed();
+}
+$("#main").addEventListener("click",e=>{
+  if(e.target.id==="add"){
+    if(tab==="venues"){data.venues.push({name:"",city:"",delivery:0,visible:true});changed();const ins=document.querySelectorAll('[data-vf="name"]');ins[ins.length-1].focus();return}
+    data[tab].push(SCHEMA[tab].blank());changed();openDrawer(data[tab].length-1);return;
+  }
+  const b=e.target.closest("[data-act]");const row=e.target.closest("[data-i]");
+  if(b&&row){e.stopPropagation();act(b.dataset.act,+row.dataset.i);return}
+  if(row&&tab!=="venues")openDrawer(+row.dataset.i);
+});
+$("#main").addEventListener("input",e=>{
+  const el=e.target;
+  if(el.id==="q"){q=el.value.toLowerCase();render();return}
+  if(el.id==="cat"){cat=el.value;render();return}
+  if(el.dataset.vf){const v=data.venues[+el.closest("tr").dataset.i];v[el.dataset.vf]=el.dataset.vf==="delivery"?Number(el.value||0):el.value;refreshTop();return}
+  if(el.dataset.cf){data.contact[el.dataset.cf]=el.value;refreshTop()}
+});
+$("#main").addEventListener("change",e=>{if(e.target.id==="cat"){cat=e.target.value;render()}});
+$("#tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;tab=b.dataset.tab;q="";refreshTop();render()});
+
+/* ---------- publish ---------- */
+const slug=s=>String(s||"photo").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40)||"photo";
+async function publish(){
+  const btn=$("#publish");btn.disabled=true;const old=btn.innerHTML;
+  try{
+    const out=clone(data);
+    const pending=[];
+    for(const k of ["plants","gallery"])out[k].forEach((x,i)=>{if(/^data:/.test(x.photo))pending.push([k,i,x])});
+    let n=0;
+    for(const [k,i,x] of pending){
+      btn.textContent=`Uploading photos ${++n}/${pending.length}…`;
+      const name=k==="plants"?(x.name.en||x.name.es):x.title;
+      const path=`img/${slug(name)}-${Date.now().toString(36)}.jpg`;
+      await gh(path,{method:"PUT",body:JSON.stringify({message:`Admin: add photo ${path}`,content:x.photo.split(",")[1],branch:BRANCH})});
+      out[k][i].photo=path;data[k][i].photo=path;
+    }
+    btn.textContent="Publishing…";
+    const remote=await gh(`${DATA}?ref=${BRANCH}`);
+    if(dataSha&&remote.sha!==dataSha){
+      if(!confirm("Someone else published changes since you opened the admin. Publish yours anyway and overwrite them?"))throw new Error("Publish cancelled. Reload the page to get the latest version.");
+    }
+    const res=await gh(DATA,{method:"PUT",body:JSON.stringify({message:`Admin: update catalogue (${dirtyCount()} change${dirtyCount()===1?"":"s"})`,content:b64(JSON.stringify(out,null,2)+"\n"),sha:remote.sha,branch:BRANCH})});
+    dataSha=res.content.sha;saved=JSON.stringify(out);
+    toast("Published ✓  The website updates in about a minute.");
+  }catch(e){
+    toast(e.status===401?"Your token was rejected. Sign in again.":"Publish failed: "+e.message,true);
+  }finally{btn.innerHTML=old;refreshTop();render()}
+}
+$("#publish").onclick=publish;
+
+/* ---------- boot ---------- */
+function showLogin(){$("#login").classList.remove("hidden");$("#tokenIn").focus()}
+async function start(){
+  try{data=await loadData()}catch(e){toast("Couldn't load the catalogue: "+e.message,true);return}
+  for(const k of ["plants","packages","venues","gallery"])data[k]=data[k]||[];data.contact=data.contact||{};
+  saved=JSON.stringify(data);$("#login").classList.add("hidden");refreshTop();render();
+}
+$("#signIn").onclick=async()=>{
+  const err=$("#loginErr");err.classList.add("hidden");
+  if(!$("#tokenIn").value.trim()){err.textContent="Paste your token first.";err.classList.remove("hidden");return}
+  if(data&&dirtyCount()&&!confirm("Signing in reloads the catalogue from GitHub and discards your unpublished edits. Continue?"))return;
+  $("#signIn").disabled=true;
+  try{await signIn($("#tokenIn").value,$("#remember").checked);$("#tokenIn").value="";await start();toast("Signed in. You can publish now.")}
+  catch(e){token="";canWrite=false;err.textContent=e.status===401?"That token isn't valid.":e.status===404?"This token has no access to the rocket-plants repository.":e.message;err.classList.remove("hidden")}
+  finally{$("#signIn").disabled=false}
+};
+$("#tokenIn").addEventListener("keydown",e=>{if(e.key==="Enter")$("#signIn").click()});
+$("#readOnly").onclick=()=>{if(data)$("#login").classList.add("hidden");else start()};
+$("#signOut").onclick=()=>{if(dirtyCount()&&!confirm("You have unpublished changes. Sign out anyway?"))return;try{localStorage.removeItem("rp-admin-token")}catch(e){}token="";canWrite=false;dataSha=null;refreshTop();render()};
+(async()=>{
+  let t="";try{t=localStorage.getItem("rp-admin-token")||""}catch(e){}
+  if(t){try{await signIn(t,true);await start();return}catch(e){token="";canWrite=false}}
+})();
+</script>
+</body>
+</html>

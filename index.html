@@ -262,7 +262,7 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:48px;paddin
 
 <div class="topbar"><div class="wrap">
   <span data-i18n="top">Alquiler de plantas para ferias en toda España · <b>Entrega, montaje y recogida</b></span>
-  <span style="display:flex;gap:14px;align-items:center">+34 600 000 000 · hola@rocketplants.es
+  <span style="display:flex;gap:14px;align-items:center"><span data-contact="phone">+34 600 000 000</span> · <span data-contact="email">hola@rocketplants.es</span>
     <span class="lang" role="group" aria-label="Language"><button data-lang="es" class="on">ES</button><button data-lang="ca">CA</button><button data-lang="en">EN</button></span>
   </span>
 </div></div>
@@ -425,14 +425,13 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:48px;paddin
       <div><a class="logo" href="#"><svg width="38" height="38"><use href="#mark"/></svg><span>rocket<em style="filter:none">plants</em></span></a><p style="max-width:300px;margin-top:16px" data-i18n="footAbout">Alquiler de plantas para stands, ferias y eventos en Barcelona, Madrid y toda España.</p></div>
       <div><h4 data-i18n="footHire">Alquiler</h4><a href="#catalogue" data-i18n="fc1">Plantas de suelo</a><a href="#catalogue" data-i18n="fc2">Árboles</a><a href="#catalogue" data-i18n="fc3">Plantas de mesa</a><a href="#catalogue" data-i18n="fc4">Jardines verticales</a></div>
       <div><h4 data-i18n="footCo">Empresa</h4><a href="#gallery" data-i18n="nav4">Proyectos</a><a href="#venues" data-i18n="nav3">Recintos y entrega</a><a href="#faq">FAQ</a></div>
-      <div><h4 data-i18n="footContact">Contacto</h4><a href="#">+34 600 000 000</a><a href="#">hola@rocketplants.es</a><a href="#">Instagram</a><a href="#">LinkedIn</a></div>
+      <div><h4 data-i18n="footContact">Contacto</h4><a href="#" data-contact="phone">+34 600 000 000</a><a href="#" data-contact="email">hola@rocketplants.es</a><a href="#">Instagram</a><a href="#">LinkedIn</a></div>
     </div>
     <div class="bottom"><span>© 2026 Rocket Plants</span><span data-i18n="footMock">Maqueta, no publicada · Fotos: Unsplash</span></div>
   </div>
 </footer>
 
 <script>
-const U=id=>`https://images.unsplash.com/photo-${id}?w=700&q=80&auto=format&fit=crop`;
 const I18N={
 es:{mock:"Maqueta v2 — contenido y precios de ejemplo · fotos de Unsplash",top:"Alquiler de plantas para ferias en toda España · <b>Entrega, montaje y recogida</b>",
 nav1:"Plantas",nav2:"Packs para stands",nav3:"Recintos y entrega",nav4:"Proyectos",nav5:"FAQ",cta:"Pedir presupuesto",
@@ -530,66 +529,34 @@ try{lang=localStorage.getItem("rp-lang")||"es"}catch(e){}
 if(!I18N[lang])lang="es";
 const T=()=>I18N[lang];
 
-const plants=[
-  {id:"kentia",n:{es:"Kentia",ca:"Kèntia",en:"Kentia Palm"},l:"Howea forsteriana",f:"floor",img:"1768692857070-e57811d9ccaa",h:"1,6–1,8 m",p:35,t:{es:"Top ventas",ca:"La més venuda",en:"Bestseller"}},
-  {id:"sanse",n:{es:"Sansevieria",ca:"Sansevièria",en:"Snake Plant"},l:"Dracaena trifasciata",f:"floor",img:"1599009944997-3544a939813c",h:"0,9–1,2 m",p:22,t:{es:"Poca luz",ca:"Poca llum",en:"Low light"}},
-  {id:"strel",n:{es:"Strelitzia",ca:"Strelitzia",en:"Bird of Paradise"},l:"Strelitzia nicolai",f:"floor",img:"1698659036245-35d318caeea5",h:"1,2–1,5 m",p:32},
-  {id:"lyrata",n:{es:"Ficus lyrata",ca:"Ficus lyrata",en:"Fiddle-leaf Fig"},l:"Ficus lyrata",f:"tree",img:"1545239705-1564e58b9e4a",h:"1,8–2,0 m",p:42},
-  {id:"olivo",n:{es:"Olivo",ca:"Olivera",en:"Olive Tree"},l:"Olea europaea",f:"tree",img:"1453904300235-0f2f60b15b5d",h:"1,6–2,2 m",p:49,t:{es:"Mediterráneo",ca:"Mediterrani",en:"Statement"}},
-  {id:"elastica",n:{es:"Ficus elastica",ca:"Ficus elastica",en:"Rubber Plant"},l:"Ficus elastica",f:"floor",img:"1550731827-6ec2951e3099",h:"0,8–1,1 m",p:24},
-  {id:"mesa",n:{es:"Suculentas de mesa",ca:"Suculentes de taula",en:"Table-top Succulents"},l:"Haworthia · Aloe",f:"table",img:"1509423350716-97f9360b4e09",h:"20–30 cm",p:9,t:{es:"Mesas de reunión",ca:"Taules de reunió",en:"Meeting tables"}},
-  {id:"vertical",n:{es:"Jardín vertical",ca:"Jardí vertical",en:"Vertical Garden Panel"},l:"1 × 2 m",f:"wall",img:"1774440602181-a8f2d598c04f",h:"1 × 2 m",p:110,t:{es:"Para tu logo",ca:"Per al teu logo",en:"Branding-ready"}},
-];
-const packages=[
-  {n:"Lift-off",size:{es:"Stand modular · hasta 3×3 m",ca:"Estand modular · fins a 3×3 m",en:"Shell scheme · up to 3×3 m"},p:85,
-   li:{ca:["2 plantes de terra (1,2–1,5 m)","2 plantes de taula","Testos en negre o blanc","Lliurament, muntatge i recollida"],es:["2 plantas de suelo (1,2–1,5 m)","2 plantas de mesa","Maceteros en negro o blanco","Entrega, montaje y recogida"],en:["2 floor plants (1.2–1.5 m)","2 table-top plants","Black or white planters","Delivery, install & collection"]}},
-  {n:"Orbit",hot:true,size:{es:"Suelo libre · 4×4 a 6×6 m",ca:"Sòl lliure · 4×4 a 6×6 m",en:"Space only · 4×4 to 6×6 m"},p:260,
-   li:{ca:["4 plantes grans (fins a 1,8 m)","1 olivera o ficus","4 plantes de taula per a la zona de reunions","Reg i cura diària"],es:["4 plantas grandes (hasta 1,8 m)","1 olivo o ficus","4 plantas de mesa para la zona de reuniones","Riego y cuidado diario"],en:["4 statement floor plants (up to 1.8 m)","1 olive or ficus tree","4 table-top plants for the meeting area","Daily watering & care"]}},
-  {n:"Moonshot",size:{es:"Stands grandes · 6×6 m o más",ca:"Estands grans · 6×6 m o més",en:"Large builds · 6×6 m +"},p:590,
-   li:{ca:["Jardí vertical o panell de molsa","Arbres, testos i plantes segons plànol","Distribució a partir del render de l'estand","Estilista al muntatge"],es:["Jardín vertical o panel de musgo","Árboles, maceteros y plantas según plano","Distribución a partir del render del stand","Estilista en el montaje"],en:["Vertical garden or moss panel","Trees, planters & floor plants to plan","Layout drawn from your stand render","On-site stylist at build-up"]}},
-];
-const venues=[
-  ["Fira de Barcelona · Gran Via","L'Hospitalet, Barcelona",0],
-  ["Fira de Barcelona · Montjuïc","Barcelona",0],
-  ["CCIB","Barcelona",0],
-  ["Palau Firal i de Congressos","Tarragona",60],
-  ["Palau de Congressos de Girona","Girona",70],
-  ["Fira de Lleida","Lleida",80],
-  ["Feria Valencia","Valencia",220],
-  ["IFEMA Madrid","Madrid",290],
-];
-const shots=[
-  ["1761971975065-8e1fcf101303","Fira Gran Via · Stand 3C-210"],
-  ["1760863264489-b051feacddaf","IFEMA Madrid · Pabellón 8"],
-  ["1774921676536-12e96b39238c","CCIB · Hall A"],
-  ["1774440602181-a8f2d598c04f","Fira Montjuïc · Palau 2"],
-  ["1718220268527-4477fd170775","Palau Firal Tarragona"],
-  ["1786295259311-8edeec64bb7a","Feria Valencia · Nivel 2"],
-];
+let plants=[],packages=[],venues=[],shots=[],contact={};
+const esc=v=>String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const loc=o=>esc(o&&(o[lang]||o.es)||"");
+const shown=a=>(a||[]).filter(x=>x.visible!==false);
 
 const tray=new Map();let filter="all";
-const name=id=>{const p=plants.find(x=>x.id===id);return p?p.n[lang]:id};
+const name=id=>{const p=plants.find(x=>x.id===id);return p?loc(p.name):esc(id)};
 function renderGrid(){
   const t=T();
   document.getElementById("chips").innerHTML=Object.entries(t.chips).map(([k,v])=>`<button class="chip ${k===filter?"on":""}" data-f="${k}">${v}</button>`).join("");
-  document.getElementById("grid").innerHTML=plants.filter(x=>filter==="all"||x.f===filter).map(x=>`
+  document.getElementById("grid").innerHTML=shown(plants).filter(x=>filter==="all"||x.category===filter).map(x=>`
     <article class="card">
-      <div class="art">${x.t?`<span class="tag">${x.t[lang]}</span>`:""}<img loading="lazy" src="${U(x.img)}" alt="${x.n.en}"></div>
+      <div class="art">${loc(x.tag)?`<span class="tag">${loc(x.tag)}</span>`:""}<img loading="lazy" src="${esc(x.photo)}" alt="${esc(x.name.en||x.name.es)}"></div>
       <div class="body">
-        <h3>${x.n[lang]}</h3><div class="latin">${x.l}</div><div class="meta">${lang==="en"?x.h.replace(/,/g,"."):x.h}</div>
-        <div class="row"><div class="price">${x.p} € <small>${t.perShow}</small></div>
+        <h3>${loc(x.name)}</h3><div class="latin">${esc(x.latin)}</div><div class="meta">${esc(lang==="en"?String(x.height||"").replace(/,/g,"."):x.height)}</div>
+        <div class="row"><div class="price">${esc(x.price)} € <small>${t.perShow}</small></div>
         <button class="add ${tray.has(x.id)?"added":""}" data-n="${x.id}">${tray.has(x.id)?"✓ "+tray.get(x.id):t.add}</button></div>
       </div>
     </article>`).join("");
 }
 function renderPackages(){
   const t=T();
-  document.getElementById("packagesGrid").innerHTML=packages.map(p=>`
-    <div class="pkg ${p.hot?"hot":""}" data-hot="${t.hot}">
-      <span class="size">${p.size[lang]}</span><h3>${p.n}</h3>
-      <div class="from">${p.p} € <small>${t.perShow}</small></div>
-      <ul>${p.li[lang].map(l=>`<li>${l}</li>`).join("")}</ul>
-      <button class="btn ${p.hot?"btn-flame":"btn-ghost"}" data-pkg="${p.n}">${tray.has(p.n)?t.pkAdded:t.pkAdd}</button>
+  document.getElementById("packagesGrid").innerHTML=shown(packages).map(p=>`
+    <div class="pkg ${p.featured?"hot":""}" data-hot="${t.hot}">
+      <span class="size">${loc(p.size)}</span><h3>${esc(p.name)}</h3>
+      <div class="from">${esc(p.price)} € <small>${t.perShow}</small></div>
+      <ul>${((p.items||{})[lang]||(p.items||{}).es||[]).map(l=>`<li>${esc(l)}</li>`).join("")}</ul>
+      <button class="btn ${p.featured?"btn-flame":"btn-ghost"}" data-pkg="${esc(p.name)}">${tray.has(p.name)?t.pkAdded:t.pkAdd}</button>
     </div>`).join("");
 }
 function renderStatic(){
@@ -598,14 +565,15 @@ function renderStatic(){
   document.querySelectorAll("[data-i18n]").forEach(el=>{const v=t[el.dataset.i18n];if(typeof v==="string")el.innerHTML=v});
   document.querySelectorAll("[data-ph]").forEach(el=>el.placeholder=t[el.dataset.ph]);
   document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.lang===lang));
-  const vn=venues.map(v=>`<span>${v[0]}</span>`).join("");
+  const vs=shown(venues),vn=vs.map(v=>`<span>${esc(v.name)}</span>`).join("");
   document.getElementById("marquee").innerHTML=vn+vn;
-  document.getElementById("vbody").innerHTML=venues.filter((v,i)=>i!==1).map(v=>`<tr><td>${v[0]}</td><td>${v[1]}</td><td class="${v[2]?"":"free"}">${v[2]?v[2]+" € "+t.vat:t.free}</td></tr>`).join("");
-  document.getElementById("venueSelect").innerHTML=venues.map(v=>`<option>${v[0]}</option>`).join("")+`<option>${t.other}</option>`;
+  document.getElementById("vbody").innerHTML=vs.map(v=>`<tr><td>${esc(v.name)}</td><td>${esc(v.city)}</td><td class="${+v.delivery?"":"free"}">${+v.delivery?esc(v.delivery)+" € "+t.vat:t.free}</td></tr>`).join("");
+  document.getElementById("venueSelect").innerHTML=vs.map(v=>`<option>${esc(v.name)}</option>`).join("")+`<option>${t.other}</option>`;
   document.getElementById("sizeSelect").innerHTML=t.sizes.map(s=>`<option>${s}</option>`).join("");
+  document.querySelectorAll("[data-contact]").forEach(el=>{const v=contact[el.dataset.contact]||"";el.textContent=v;if(el.tagName==="A")el.href=el.dataset.contact==="email"?"mailto:"+v:"tel:"+v.replace(/\s/g,"")});
   document.getElementById("faqList").innerHTML=t.faq.map((q,i)=>`<details ${i?"":"open"}><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join("");
-  document.getElementById("gal").innerHTML=shots.map(([img,where])=>`
-    <div class="shot"><img loading="lazy" src="${U(img)}" alt=""><div class="cap"><b>${t.example} · ${where.split(" · ")[0]}</b><span>${where} · 2026 · ${t.photo}</span></div></div>`).join("");
+  document.getElementById("gal").innerHTML=shown(shots).map(g=>`
+    <div class="shot"><img loading="lazy" src="${esc(g.photo)}" alt=""><div class="cap"><b>${g.stock?t.example+" · ":""}${esc(g.title)}</b><span>${esc(g.caption)}${g.stock?" · "+t.photo:""}</span></div></div>`).join("");
 }
 function syncTray(){
   const total=[...tray.values()].reduce((a,b)=>a+b,0);
@@ -623,6 +591,10 @@ document.getElementById("packagesGrid").addEventListener("click",e=>{const b=e.t
 document.getElementById("chips").addEventListener("click",e=>{const c=e.target.closest(".chip");if(c){filter=c.dataset.f;renderGrid()}});
 document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
 setLang(lang);
+fetch("data/catalog.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{
+  plants=d.plants||[];packages=d.packages||[];venues=d.venues||[];shots=d.gallery||[];contact=d.contact||{};
+  setLang(lang);
+}).catch(e=>console.error("catalog.json",e));
 </script>
 </body>
 </html>

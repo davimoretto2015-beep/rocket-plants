@@ -228,6 +228,10 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--rp-leaf)
 .tray-list li{display:flex;justify-content:space-between;gap:8px}
 .tray-list .empty{color:var(--rp-muted)}
 .qform .btn{width:100%;justify-content:center;margin-top:16px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.qstatus{margin:14px 0 0;padding:12px 14px;border-radius:12px;font-size:14px;text-align:center;background:#eaf6dc;color:var(--rp-forest)}
+.qstatus.err{background:#fde7df;color:#8a2a10}
+.qform .btn:disabled{opacity:.6;cursor:wait;transform:none}
 .promise{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--rp-muted);margin-top:12px;justify-content:center}
 .promise i{width:8px;height:8px;border-radius:50%;background:#3fbf5a;box-shadow:0 0 0 4px rgba(63,191,90,.2)}
 @media (max-width:900px){.split{grid-template-columns:1fr}.qcol{position:static}}
@@ -409,23 +413,29 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:48px;paddin
     </div>
 
     <div class="qcol">
-    <form class="qform" id="quote" onsubmit="event.preventDefault();this.querySelector('.btn').textContent=T().sent">
+    <form class="qform" id="quote" novalidate>
       <h3 data-i18n="qTitle">Pide tu presupuesto</h3>
       <p class="sub" data-i18n="qSub">Cuéntanos tu feria. Cuantos más detalles, más rápido y preciso será el presupuesto.</p>
       <div class="fields">
-        <label><span data-i18n="fName">Nombre</span><input required data-ph="phName"></label>
-        <label><span data-i18n="fCompany">Empresa</span><input data-ph="phCompany"></label>
-        <label><span data-i18n="fEmail">Email</span><input type="email" required data-ph="phEmail"></label>
-        <label><span data-i18n="fPhone">Teléfono</span><input type="tel" placeholder="+34 …"></label>
-        <label class="full"><span data-i18n="fShow">Feria / evento</span><input data-ph="phShow"></label>
-        <label><span data-i18n="fVenue">Recinto</span><select id="venueSelect"></select></label>
-        <label><span data-i18n="fStand">Nº de stand</span><input data-ph="phStand"></label>
-        <label><span data-i18n="fSize">Tamaño del stand</span><select id="sizeSelect"></select></label>
-        <label><span data-i18n="fDate">Día de montaje</span><input type="date"></label>
+        <label><span data-i18n="fName">Nombre</span><input name="name" required autocomplete="name" data-ph="phName"></label>
+        <label><span data-i18n="fCompany">Empresa</span><input name="company" autocomplete="organization" data-ph="phCompany"></label>
+        <label><span data-i18n="fEmail">Email</span><input name="email" type="email" required autocomplete="email" data-ph="phEmail"></label>
+        <label><span data-i18n="fPhone">Teléfono</span><input name="phone" type="tel" autocomplete="tel" placeholder="+34 …"></label>
+        <label class="full"><span data-i18n="fShow">Feria / evento</span><input name="show" data-ph="phShow"></label>
+        <label><span data-i18n="fVenue">Recinto</span><select name="venue" id="venueSelect"></select></label>
+        <label><span data-i18n="fStand">Nº de stand</span><input name="stand" data-ph="phStand"></label>
+        <label><span data-i18n="fSize">Tamaño del stand</span><select name="size" id="sizeSelect"></select></label>
+        <label><span data-i18n="fBasis">¿Alquiler o compra?</span><select name="basis" id="basisSelect"></select></label>
+        <label><span data-i18n="fStart">Inicio de la feria</span><input name="start" type="date"></label>
+        <label><span data-i18n="fEnd">Fin de la feria</span><input name="end" type="date"></label>
+        <label><span data-i18n="fDate">Día de montaje</span><input name="date" type="date"></label>
+        <label><span data-i18n="fRef">¿Cómo nos conociste? (opcional)</span><input name="ref" data-ph="phRef"></label>
         <div class="tray-list" id="trayList"><strong data-i18n="trayTitle">Tus plantas</strong><div class="empty" data-i18n="trayEmpty">Aún no has añadido nada. Usa «Añadir» en el catálogo o descríbelo abajo.</div><ul></ul></div>
-        <label class="full"><span data-i18n="fNotes">Notas</span><textarea rows="3" data-ph="phNotes"></textarea></label>
+        <label class="full"><span data-i18n="fNotes">Notas</span><textarea name="notes" rows="3" data-ph="phNotes"></textarea></label>
       </div>
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="btn btn-flame" type="submit" data-i18n="qSend">Enviar solicitud →</button>
+      <p class="qstatus" id="qStatus" role="status" aria-live="polite" hidden></p>
       <div class="promise"><i></i><span data-i18n="qPromise">Solemos responder en menos de 2 horas laborables</span></div>
     </form>
     <aside class="talk" id="talk" hidden>
@@ -484,10 +494,10 @@ faq:[["¿Cuánto dura el alquiler?","El precio cubre una feria de hasta 5 días,
 ["¿Necesito permiso del recinto?","Normalmente no para plantas dentro de tu stand. Tenemos la documentación que suelen pedir los recintos (seguro, CAE/PRL) y se la enviamos al organizador."],
 ["¿Y si algo se estropea?","El desgaste normal corre de nuestra cuenta. Las plantas o maceteros perdidos o muy dañados se cobran a precio de reposición."]],
 qTitle:"Pide tu presupuesto",qSub:"Cuéntanos tu feria. Cuantos más detalles, más rápido y preciso será el presupuesto.",
-fName:"Nombre",fCompany:"Empresa",fEmail:"Email",fPhone:"Teléfono",fShow:"Feria / evento",fVenue:"Recinto",fStand:"Nº de stand",fSize:"Tamaño del stand",fDate:"Día de montaje",fNotes:"Notas",
-phName:"Laura García",phCompany:"Expositor o standista",phEmail:"laura@empresa.com",phShow:"p. ej. Mobile World Congress",phStand:"p. ej. 2B-310",phNotes:"Colores, acabado de maceteros, enlace al render…",
+fName:"Nombre",fCompany:"Empresa",fEmail:"Email",fPhone:"Teléfono",fShow:"Feria / evento",fVenue:"Recinto",fStand:"Pabellón y stand",fSize:"Tamaño del stand",fDate:"Día de montaje",fNotes:"Notas",
+phName:"Laura García",phCompany:"Expositor o standista",phEmail:"laura@empresa.com",phShow:"p. ej. Mobile World Congress",phStand:"p. ej. Pabellón 2 · 2B-310",phNotes:"Colores, acabado de maceteros, enlace al render o a fotos de referencia (también puedes enviarlas por WhatsApp)…",fBasis:"¿Alquiler o compra?",basis:["Alquiler","Compra","Aún no lo sé"],fStart:"Inicio de la feria",fEnd:"Fin de la feria",fRef:"¿Cómo nos conociste? (opcional)",phRef:"p. ej. recomendación, Google, una feria…",
 sizes:["Stand modular hasta 3×3 m","Suelo libre 4×4 a 6×6 m","Grande 6×6 m o más","Aún no lo sé"],other:"Otro",
-trayTitle:"Tus plantas",trayEmpty:"Aún no has añadido nada. Usa «Añadir» en el catálogo o descríbelo abajo.",qSend:"Enviar solicitud →",sent:"Solicitud enviada ✓ (maqueta)",qPromise:"Solemos responder en menos de 2 horas laborables",
+trayTitle:"Tus plantas",trayEmpty:"Aún no has añadido nada. Usa «Añadir» en el catálogo o descríbelo abajo.",qSend:"Enviar solicitud →",sent:"Solicitud enviada ✓",sentMsg:"¡Gracias! Hemos recibido tu solicitud y te responderemos pronto.",sending:"Enviando…",sendErr:"No hemos podido enviar la solicitud. Inténtalo de nuevo o escríbenos por teléfono, email o WhatsApp.",invalid:"Revisa el nombre y el email.",qPromise:"Solemos responder en menos de 2 horas laborables",
 talkTitle:"¿Prefieres hablar con nosotros?",talkWa:"Escríbenos por WhatsApp",
 footAbout:"Alquiler de plantas para stands, ferias y eventos en Barcelona, Madrid y toda España.",footHire:"Alquiler",fc1:"Plantas de suelo",fc2:"Árboles",fc3:"Plantas de mesa",fc4:"Jardines verticales",footCo:"Empresa",footContact:"Contacto",footMock:"Maqueta, no publicada · Fotos: Unsplash"},
 en:{mock:"Mockup v2 — sample content & prices · photos from Unsplash",top:"Plant hire for trade shows across Spain · <b>Delivered, installed & collected</b>",
@@ -515,10 +525,10 @@ faq:[["How long is a hire period?","Prices cover one show of up to 5 days, from 
 ["Do I need venue permission?","Usually not for plants on your own stand. We hold the documents venues usually ask for (insurance, health & safety) and send them to the organiser."],
 ["What if something is damaged?","Normal wear is on us. Plants or planters that are lost or badly damaged are charged at replacement cost."]],
 qTitle:"Get a quote",qSub:"Tell us about your show. The more detail, the faster and more accurate the quote.",
-fName:"Name",fCompany:"Company",fEmail:"Email",fPhone:"Phone",fShow:"Show / event",fVenue:"Venue",fStand:"Stand number",fSize:"Stand size",fDate:"Build-up date",fNotes:"Notes",
-phName:"Jane Smith",phCompany:"Exhibitor or stand builder",phEmail:"jane@company.com",phShow:"e.g. Mobile World Congress",phStand:"e.g. 2B-310",phNotes:"Colours, planter finish, stand render link…",
+fName:"Name",fCompany:"Company",fEmail:"Email",fPhone:"Phone",fShow:"Show / event",fVenue:"Venue",fStand:"Hall & stand",fSize:"Stand size",fDate:"Build-up date",fNotes:"Notes",
+phName:"Jane Smith",phCompany:"Exhibitor or stand builder",phEmail:"jane@company.com",phShow:"e.g. Mobile World Congress",phStand:"e.g. Hall 2 · 2B-310",phNotes:"Colours, planter finish, link to your render or reference photos (you can also send them on WhatsApp)…",fBasis:"Hire or buy?",basis:["Hire","Buy","Not sure yet"],fStart:"Show start",fEnd:"Show end",fRef:"How did you hear about us? (optional)",phRef:"e.g. referral, Google, a show…",
 sizes:["Shell scheme up to 3×3 m","Space only 4×4 to 6×6 m","Large 6×6 m +","Not sure yet"],other:"Other",
-trayTitle:"Your plants",trayEmpty:"Nothing added yet. Use “Add” in the catalogue, or describe what you need below.",qSend:"Send quote request →",sent:"Request sent ✓ (mockup)",qPromise:"We usually reply within 2 working hours",
+trayTitle:"Your plants",trayEmpty:"Nothing added yet. Use “Add” in the catalogue, or describe what you need below.",qSend:"Send quote request →",sent:"Request sent ✓",sentMsg:"Thanks! We have your request and will get back to you shortly.",sending:"Sending…",sendErr:"We couldn't send your request. Please try again, or reach us by phone, email or WhatsApp.",invalid:"Please check your name and email.",qPromise:"We usually reply within 2 working hours",
 talkTitle:"Rather talk to us?",talkWa:"Message us on WhatsApp",
 footAbout:"Plant hire for exhibition stands, trade shows and events in Barcelona, Madrid and across Spain.",footHire:"Hire",fc1:"Floor plants",fc2:"Trees",fc3:"Table-top",fc4:"Vertical gardens",footCo:"Company",footContact:"Contact",footMock:"Mockup, not live · Photos: Unsplash"},
 ca:{mock:"Maqueta v2 — contingut i preus d'exemple · fotos d'Unsplash",top:"Lloguer de plantes per a fires a tot Espanya · <b>Lliurament, muntatge i recollida</b>",
@@ -546,10 +556,10 @@ faq:[["Quant dura el lloguer?","El preu cobreix una fira de fins a 5 dies, del m
 ["Necessito permís del recinte?","Normalment no per a plantes dins del teu estand. Tenim la documentació que solen demanar els recintes (assegurança, CAE/PRL) i la fem arribar a l'organitzador."],
 ["I si es fa malbé alguna cosa?","El desgast normal va a càrrec nostre. Les plantes o testos perduts o molt danyats es cobren a preu de reposició."]],
 qTitle:"Demana el teu pressupost",qSub:"Explica'ns la teva fira. Com més detalls, més ràpid i precís serà el pressupost.",
-fName:"Nom",fCompany:"Empresa",fEmail:"Email",fPhone:"Telèfon",fShow:"Fira / esdeveniment",fVenue:"Recinte",fStand:"Núm. d'estand",fSize:"Mida de l'estand",fDate:"Dia de muntatge",fNotes:"Notes",
-phName:"Laia Puig",phCompany:"Expositor o estandista",phEmail:"laia@empresa.cat",phShow:"p. ex. Mobile World Congress",phStand:"p. ex. 2B-310",phNotes:"Colors, acabat dels testos, enllaç al render…",
+fName:"Nom",fCompany:"Empresa",fEmail:"Email",fPhone:"Telèfon",fShow:"Fira / esdeveniment",fVenue:"Recinte",fStand:"Pavelló i estand",fSize:"Mida de l'estand",fDate:"Dia de muntatge",fNotes:"Notes",
+phName:"Laia Puig",phCompany:"Expositor o estandista",phEmail:"laia@empresa.cat",phShow:"p. ex. Mobile World Congress",phStand:"p. ex. Pavelló 2 · 2B-310",phNotes:"Colors, acabat dels testos, enllaç al render o a fotos de referència (també les pots enviar per WhatsApp)…",fBasis:"Lloguer o compra?",basis:["Lloguer","Compra","Encara no ho sé"],fStart:"Inici de la fira",fEnd:"Fi de la fira",fRef:"Com ens has conegut? (opcional)",phRef:"p. ex. recomanació, Google, una fira…",
 sizes:["Estand modular fins a 3×3 m","Sòl lliure 4×4 a 6×6 m","Gran 6×6 m o més","Encara no ho sé"],other:"Un altre",
-trayTitle:"Les teves plantes",trayEmpty:"Encara no has afegit res. Fes servir «Afegir» al catàleg o descriu-ho a sota.",qSend:"Enviar sol·licitud →",sent:"Sol·licitud enviada ✓ (maqueta)",qPromise:"Normalment responem en menys de 2 hores laborables",
+trayTitle:"Les teves plantes",trayEmpty:"Encara no has afegit res. Fes servir «Afegir» al catàleg o descriu-ho a sota.",qSend:"Enviar sol·licitud →",sent:"Sol·licitud enviada ✓",sentMsg:"Gràcies! Hem rebut la teva sol·licitud i et respondrem aviat.",sending:"Enviant…",sendErr:"No hem pogut enviar la sol·licitud. Torna-ho a provar o contacta'ns per telèfon, email o WhatsApp.",invalid:"Revisa el nom i l'email.",qPromise:"Normalment responem en menys de 2 hores laborables",
 talkTitle:"Prefereixes parlar amb nosaltres?",talkWa:"Escriu-nos per WhatsApp",
 footAbout:"Lloguer de plantes per a estands, fires i esdeveniments a Barcelona, Madrid i tot Espanya.",footHire:"Lloguer",fc1:"Plantes de terra",fc2:"Arbres",fc3:"Plantes de taula",fc4:"Jardins verticals",footCo:"Empresa",footContact:"Contacte",footMock:"Maqueta, no publicada · Fotos: Unsplash"}
 };
@@ -616,8 +626,11 @@ function renderStatic(){
   const vs=shown(venues),vn=vs.map(v=>`<span>${esc(v.name)}</span>`).join("");
   document.getElementById("marquee").innerHTML=vn+vn;
   document.getElementById("vbody").innerHTML=vs.map(v=>`<tr><td>${esc(v.name)}</td><td>${esc(v.city)}</td><td class="${+v.delivery?"":"free"}">${+v.delivery?esc(v.delivery)+" € "+t.vat:t.free}</td></tr>`).join("");
+  const keep=["venueSelect","sizeSelect","basisSelect"].map(id=>document.getElementById(id).selectedIndex);
   document.getElementById("venueSelect").innerHTML=vs.map(v=>`<option>${esc(v.name)}</option>`).join("")+`<option>${t.other}</option>`;
   document.getElementById("sizeSelect").innerHTML=t.sizes.map(s=>`<option>${s}</option>`).join("");
+  document.getElementById("basisSelect").innerHTML=t.basis.map((b,i)=>`<option value="${I18N.es.basis[i]}">${b}</option>`).join("");
+  ["venueSelect","sizeSelect","basisSelect"].forEach((id,i)=>{if(keep[i]>0)document.getElementById(id).selectedIndex=keep[i]});
   renderContact();
   document.getElementById("faqList").innerHTML=t.faq.map((q,i)=>`<details ${i?"":"open"}><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join("");
   document.getElementById("gal").innerHTML=shown(shots).map(g=>`
@@ -631,8 +644,40 @@ function syncTray(){
   box.querySelector("ul").innerHTML=[...tray].map(([n,q])=>`<li><span>${name(n)}</span><b>× ${q}</b></li>`).join("");
   renderGrid();renderPackages();
 }
+// Quote requests are emailed through Web3Forms (https://web3forms.com). The access key is public by design;
+// it is tied to the inbox it was created for, so a new key is needed if that address changes.
+const WEB3FORMS_KEY="08a6edd0-a5d9-4e6d-8d66-6b6f1457b24a";
+const quoteForm=document.getElementById("quote");
+function quoteStatus(msg,err){const s=document.getElementById("qStatus");s.textContent=msg||"";s.hidden=!msg;s.classList.toggle("err",!!err)}
+quoteForm.addEventListener("submit",async e=>{
+  e.preventDefault();
+  const t=T(),btn=quoteForm.querySelector("button[type=submit]");
+  if(!quoteForm.checkValidity()){quoteStatus(t.invalid,true);quoteForm.reportValidity();return}
+  const f=Object.fromEntries(new FormData(quoteForm));
+  if(f.botcheck)return;
+  const plain=n=>{const p=plants.find(x=>x.id===n);return p?(p.name[lang]||p.name.es):n};
+  const items=[...tray].map(([n,q])=>`${q} × ${plain(n)}`).join("\n")||"—";
+  const body={access_key:WEB3FORMS_KEY,
+    subject:`Presupuesto: ${f.show||"—"} · ${f.name}${f.company?" ("+f.company+")":""}`,
+    from_name:"Rocket Plants web",botcheck:false,
+    Empresa:f.company,Contacto:f.name,Email:f.email,"Teléfono":f.phone,"Cómo nos conoció":f.ref,
+    "Feria / evento":f.show,Recinto:f.venue,"Pabellón y stand":f.stand,
+    "Inicio de la feria":f.start,"Fin de la feria":f.end,"Día de montaje":f.date,
+    Modalidad:f.basis,"Tamaño del stand":f.size,Plantas:items,Notas:f.notes,Idioma:lang.toUpperCase()};
+  btn.disabled=true;btn.textContent=t.sending;quoteStatus("");
+  try{
+    if(!WEB3FORMS_KEY)throw new Error("Web3Forms access key missing");
+    const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(body)});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||!j.success)throw new Error(j.message||r.statusText);
+    quoteForm.reset();tray.clear();syncTray();
+    btn.textContent=t.sent;quoteStatus(t.sentMsg);
+  }catch(err){
+    console.error("quote",err);btn.textContent=t.qSend;quoteStatus(t.sendErr,true);
+  }finally{btn.disabled=false}
+});
 function addItem(n){tray.set(n,(tray.get(n)||0)+1);syncTray()}
-function setLang(l){lang=l;try{localStorage.setItem("rp-lang",l)}catch(e){}renderStatic();syncTray()}
+function setLang(l){lang=l;if(typeof quoteStatus==="function")quoteStatus("");try{localStorage.setItem("rp-lang",l)}catch(e){}renderStatic();syncTray()}
 
 document.getElementById("grid").addEventListener("click",e=>{const b=e.target.closest(".add");if(b)addItem(b.dataset.n)});
 document.getElementById("packagesGrid").addEventListener("click",e=>{const b=e.target.closest("[data-pkg]");if(b)addItem(b.dataset.pkg)});
